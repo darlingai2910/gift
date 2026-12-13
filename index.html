@@ -1650,7 +1650,7 @@
   </svg>
 
   <!-- Minimal Floating Controls: Background Song & Candlelight Mode -->
-  <audio id="bgm-audio" src="song.mp3" loop preload="auto"></audio>
+  <audio id="bgm-audio" src="song.mp4" loop preload="auto" playsinline></audio>
   <nav class="floating-controls" aria-label="Reading atmosphere controls">
     <button
       id="audio-toggle"
@@ -2360,7 +2360,7 @@
     })();
 
     /* ========================================================================
-       8. BACKGROUND MUSIC TOGGLE (PLAYS ./song.mp3 IN LOOP)
+       8. BACKGROUND MUSIC TOGGLE (PLAYS ./song.mp4 IN LOOP)
        Muted until clicked; gently fades in and out.
        ======================================================================== */
     (function initBackgroundMusic() {
