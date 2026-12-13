@@ -1649,14 +1649,15 @@
     <rect width="100%" height="100%" filter="url(#paper-grain-filter)" />
   </svg>
 
-  <!-- Minimal Floating Controls: Ambient Piano/Chime & Candlelight Mode -->
+  <!-- Minimal Floating Controls: Background Song & Candlelight Mode -->
+  <audio id="bgm-audio" src="song.mp3" loop preload="auto"></audio>
   <nav class="floating-controls" aria-label="Reading atmosphere controls">
     <button
       id="audio-toggle"
       class="control-pill"
       type="button"
       aria-pressed="false"
-      aria-label="Toggle gentle ambient piano music"
+      aria-label="Toggle background music"
     >
       <span class="sound-waves" aria-hidden="true">
         <span></span><span></span><span></span>
@@ -2359,143 +2360,65 @@
     })();
 
     /* ========================================================================
-       8. GENTLE AMBIENT FELT-PIANO & CHIME SYNTHESIZER (WEB AUDIO API)
-       Muted until clicked; zero external audio files.
+       8. BACKGROUND MUSIC TOGGLE (PLAYS ./song.mp3 IN LOOP)
+       Muted until clicked; gently fades in and out.
        ======================================================================== */
-    (function initAmbientAudio() {
+    (function initBackgroundMusic() {
       const toggleBtn = document.getElementById("audio-toggle");
       const labelEl = document.getElementById("audio-label");
+      const audioEl = document.getElementById("bgm-audio");
 
-      let audioCtx = null;
-      let masterGain = null;
-      let reverbSend = null;
+      const TARGET_VOLUME = 0.65;
       let isPlaying = false;
-      let stepTimer = null;
-      let stepIndex = 0;
+      let fadeFrame = null;
 
-      // Warm romantic progression in F major (Fmaj7 -> Dm9 -> Bbmaj7 -> C6)
-      const progression = [
-        [174.61, 261.63, 329.63, 440.00, 523.25], // Fmaj7
-        [146.83, 220.00, 261.63, 329.63, 440.00], // Dm9
-        [116.54, 233.08, 293.66, 349.23, 440.00], // Bbmaj7
-        [130.81, 220.00, 261.63, 329.63, 392.00]  // C6
-      ];
+      audioEl.volume = 0;
 
-      function buildAudioGraph() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.0001;
-        masterGain.connect(audioCtx.destination);
-
-        // Warm delay-based space simulating a quiet room
-        const delay = audioCtx.createDelay(1.0);
-        delay.delayTime.value = 0.38;
-
-        const feedback = audioCtx.createGain();
-        feedback.gain.value = 0.36;
-
-        const damp = audioCtx.createBiquadFilter();
-        damp.type = "lowpass";
-        damp.frequency.value = 1450;
-
-        reverbSend = audioCtx.createGain();
-        reverbSend.gain.value = 0.42;
-
-        reverbSend.connect(delay);
-        delay.connect(damp);
-        damp.connect(feedback);
-        feedback.connect(delay);
-        damp.connect(masterGain);
+      function updateUI(playing) {
+        toggleBtn.setAttribute("aria-pressed", String(playing));
+        labelEl.innerHTML = playing
+          ? 'Music<span class="pill-label-extra">: On</span>'
+          : 'Music<span class="pill-label-extra">: Off</span>';
       }
 
-      function playFeltNote(freq, duration = 3.4, volume = 0.08, isChime = false) {
-        if (!audioCtx || !isPlaying) return;
-        const now = audioCtx.currentTime;
+      function fadeVolume(target, durationMs, onComplete) {
+        if (fadeFrame) cancelAnimationFrame(fadeFrame);
+        const startVol = audioEl.volume;
+        const startTime = performance.now();
 
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const env = audioCtx.createGain();
+        function step(now) {
+          const progress = Math.min((now - startTime) / durationMs, 1);
+          const eased = 1 - Math.pow(1 - progress, 2);
+          audioEl.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * eased));
 
-        osc1.type = isChime ? "sine" : "triangle";
-        osc2.type = "sine";
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * (isChime ? 2 : 1.0015), now);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(isChime ? 2400 : 1050, now);
-        filter.frequency.exponentialRampToValueAtTime(340, now + duration);
-
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(volume, now + (isChime ? 0.025 : 0.08));
-        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(env);
-        env.connect(masterGain);
-        env.connect(reverbSend);
-
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + duration + 0.1);
-        osc2.stop(now + duration + 0.1);
-      }
-
-      function scheduleStep() {
-        if (!isPlaying) return;
-
-        const chordIdx = Math.floor(stepIndex / 6) % progression.length;
-        const chord = progression[chordIdx];
-        const beatInBar = stepIndex % 6;
-
-        if (beatInBar === 0) {
-          // Warm bass root + soft fifth
-          playFeltNote(chord[0], 4.6, 0.095, false);
-          setTimeout(() => playFeltNote(chord[1], 4.0, 0.065, false), 180);
-        } else if (beatInBar === 1) {
-          playFeltNote(chord[2], 3.4, 0.055, false);
-        } else if (beatInBar === 2) {
-          playFeltNote(chord[3], 3.2, 0.05, false);
-        } else if (beatInBar === 3) {
-          playFeltNote(chord[4], 3.6, 0.045, true);
-        } else if (beatInBar === 4 && Math.random() > 0.35) {
-          playFeltNote(chord[3], 2.8, 0.04, false);
-        } else if (beatInBar === 5 && Math.random() > 0.45) {
-          playFeltNote(chord[4] * 2, 3.0, 0.022, true);
+          if (progress < 1) {
+            fadeFrame = requestAnimationFrame(step);
+          } else {
+            fadeFrame = null;
+            if (onComplete) onComplete();
+          }
         }
 
-        stepIndex++;
-        stepTimer = setTimeout(scheduleStep, 760);
+        fadeFrame = requestAnimationFrame(step);
       }
 
       async function toggleAudio() {
-        if (!audioCtx) {
-          buildAudioGraph();
-        }
-        if (audioCtx.state === "suspended") {
-          await audioCtx.resume();
-        }
-
-        isPlaying = !isPlaying;
-        toggleBtn.setAttribute("aria-pressed", String(isPlaying));
-        labelEl.innerHTML = isPlaying
-          ? 'Music<span class="pill-label-extra">: On</span>'
-          : 'Music<span class="pill-label-extra">: Off</span>';
-
-        const now = audioCtx.currentTime;
-        if (isPlaying) {
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
-          masterGain.gain.linearRampToValueAtTime(0.75, now + 1.2);
-          scheduleStep();
+        if (!isPlaying) {
+          try {
+            await audioEl.play();
+            isPlaying = true;
+            updateUI(true);
+            fadeVolume(TARGET_VOLUME, 900);
+          } catch (err) {
+            isPlaying = false;
+            updateUI(false);
+          }
         } else {
-          clearTimeout(stepTimer);
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          isPlaying = false;
+          updateUI(false);
+          fadeVolume(0, 450, () => {
+            if (!isPlaying) audioEl.pause();
+          });
         }
       }
 
