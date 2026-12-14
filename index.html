@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="parchment">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,8 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <style>
     /* ==========================================================================
@@ -73,9 +73,9 @@
 
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
       --transition-theme: background-color 0.7s var(--ease-editorial),
-                          color 0.7s var(--ease-editorial),
-                          border-color 0.7s var(--ease-editorial),
-                          box-shadow 0.7s var(--ease-editorial);
+        color 0.7s var(--ease-editorial),
+        border-color 0.7s var(--ease-editorial),
+        box-shadow 0.7s var(--ease-editorial);
     }
 
     /* Candlelight Mode (Soft Dark Burgundy Night Reading Theme) */
@@ -116,7 +116,9 @@
     /* ==========================================================================
        RESET & BASE STYLES
        ========================================================================== */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -244,9 +246,9 @@
       text-transform: uppercase;
       color: var(--text-primary);
       transition: transform 0.3s var(--ease-editorial),
-                  border-color 0.3s ease,
-                  box-shadow 0.3s ease,
-                  var(--transition-theme);
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        var(--transition-theme);
     }
 
     .control-pill:hover {
@@ -290,16 +292,25 @@
     .control-pill[aria-pressed="true"] .sound-waves span:nth-child(1) {
       animation: soundBar 1.1s ease-in-out infinite;
     }
+
     .control-pill[aria-pressed="true"] .sound-waves span:nth-child(2) {
       animation: soundBar 0.85s ease-in-out 0.2s infinite;
     }
+
     .control-pill[aria-pressed="true"] .sound-waves span:nth-child(3) {
       animation: soundBar 1.25s ease-in-out 0.4s infinite;
     }
 
     @keyframes soundBar {
-      0%, 100% { height: 3px; }
-      50% { height: 11px; }
+
+      0%,
+      100% {
+        height: 3px;
+      }
+
+      50% {
+        height: 11px;
+      }
     }
 
     /* ==========================================================================
@@ -405,7 +416,7 @@
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 1.05s var(--ease-editorial),
-                  transform 1.05s var(--ease-editorial);
+        transform 1.05s var(--ease-editorial);
     }
 
     .reveal.is-visible {
@@ -413,9 +424,17 @@
       transform: translateY(0);
     }
 
-    .reveal-delay-1 { transition-delay: 0.12s; }
-    .reveal-delay-2 { transition-delay: 0.24s; }
-    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-1 {
+      transition-delay: 0.12s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.24s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.36s;
+    }
 
     /* ==========================================================================
        SECTION 1: THE COVER (HERO SECTION)
@@ -455,20 +474,27 @@
       width: min(560px, 90vw);
       height: min(560px, 90vw);
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(197, 160, 89, 0.15) 0%,
-        rgba(184, 107, 119, 0.08) 40%,
-        transparent 72%
-      );
+      background: radial-gradient(circle,
+          rgba(197, 160, 89, 0.15) 0%,
+          rgba(184, 107, 119, 0.08) 40%,
+          transparent 72%);
       filter: blur(18px);
       pointer-events: none;
       animation: breatheGlow 9s ease-in-out infinite;
     }
 
     @keyframes breatheGlow {
-      0%, 100% { transform: scale(0.96); opacity: 0.85; }
-      50% { transform: scale(1.06); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(0.96);
+        opacity: 0.85;
+      }
+
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
     }
 
     .hero-content {
@@ -551,11 +577,9 @@
       padding: 14px 32px;
       border: 1px solid var(--gold);
       border-radius: 2px;
-      background: linear-gradient(
-        180deg,
-        rgba(197, 160, 89, 0.08) 0%,
-        rgba(197, 160, 89, 0.02) 100%
-      );
+      background: linear-gradient(180deg,
+          rgba(197, 160, 89, 0.08) 0%,
+          rgba(197, 160, 89, 0.02) 100%);
       font-family: var(--font-ui);
       font-size: 0.72rem;
       font-weight: 400;
@@ -566,8 +590,8 @@
       position: relative;
       overflow: hidden;
       transition: transform 0.45s var(--ease-editorial),
-                  box-shadow 0.45s var(--ease-editorial),
-                  background-color 0.45s ease;
+        box-shadow 0.45s var(--ease-editorial),
+        background-color 0.45s ease;
       opacity: 0;
       animation: heroFadeUp 1.2s var(--ease-editorial) 0.78s forwards;
     }
@@ -617,18 +641,39 @@
     }
 
     @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes heroFadeIn {
-      from { opacity: 0; }
-      to { opacity: 0.7; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 0.7;
+      }
     }
 
     @keyframes stemPulse {
-      0%, 100% { transform: scaleY(0.75); opacity: 0.4; }
-      50% { transform: scaleY(1); opacity: 0.9; }
+
+      0%,
+      100% {
+        transform: scaleY(0.75);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: scaleY(1);
+        opacity: 0.9;
+      }
     }
 
     /* ==========================================================================
@@ -655,13 +700,11 @@
       position: relative;
       z-index: 1;
       background: var(--bg-paper);
-      background-image: linear-gradient(
-        180deg,
-        rgba(197, 160, 89, 0.04) 0%,
-        transparent 18%,
-        transparent 85%,
-        rgba(184, 107, 119, 0.03) 100%
-      );
+      background-image: linear-gradient(180deg,
+          rgba(197, 160, 89, 0.04) 0%,
+          transparent 18%,
+          transparent 85%,
+          rgba(184, 107, 119, 0.03) 100%);
       border: 1px solid var(--border-gold);
       box-shadow: var(--shadow-paper);
       padding: clamp(34px, 7vw, 76px) clamp(24px, 7vw, 74px);
@@ -722,7 +765,7 @@
       color: var(--text-body);
     }
 
-    .letter-body p + p {
+    .letter-body p+p {
       margin-top: 1.35em;
     }
 
@@ -863,11 +906,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        135deg,
-        var(--bg-envelope-body) 0%,
-        var(--bg-envelope-flap) 100%
-      );
+      background: linear-gradient(135deg,
+          var(--bg-envelope-body) 0%,
+          var(--bg-envelope-flap) 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
       border-right: 1px solid var(--border-hairline);
     }
@@ -876,11 +917,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        225deg,
-        var(--bg-envelope-body) 0%,
-        var(--bg-envelope-flap) 100%
-      );
+      background: linear-gradient(225deg,
+          var(--bg-envelope-body) 0%,
+          var(--bg-envelope-flap) 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
     }
 
@@ -890,11 +929,9 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        var(--bg-envelope-body) 0%,
-        var(--bg-surface) 100%
-      );
+      background: linear-gradient(180deg,
+          var(--bg-envelope-body) 0%,
+          var(--bg-surface) 100%);
       clip-path: polygon(0 100%, 50% 42%, 100% 100%);
       filter: drop-shadow(0 -1px 1px rgba(74, 28, 36, 0.08));
     }
@@ -933,11 +970,9 @@
     .envelope-flap-shape {
       width: 100%;
       height: 100%;
-      background: linear-gradient(
-        180deg,
-        var(--bg-envelope-flap) 0%,
-        var(--bg-envelope-body) 100%
-      );
+      background: linear-gradient(180deg,
+          var(--bg-envelope-flap) 0%,
+          var(--bg-envelope-body) 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       filter: drop-shadow(0 3px 5px rgba(74, 28, 36, 0.14));
       position: relative;
@@ -965,12 +1000,10 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle at 34% 32%,
-        #8B3A46 0%,
-        #5E202A 52%,
-        #3D1219 100%
-      );
+      background: radial-gradient(circle at 34% 32%,
+          #8B3A46 0%,
+          #5E202A 52%,
+          #3D1219 100%);
       border: 1.5px solid rgba(197, 160, 89, 0.72);
       box-shadow:
         0 4px 12px rgba(50, 16, 23, 0.35),
@@ -981,8 +1014,8 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.55s var(--ease-editorial),
-                  opacity 0.4s ease,
-                  box-shadow 0.4s ease;
+        opacity 0.4s ease,
+        box-shadow 0.4s ease;
     }
 
     /* Inner stamped ring on wax seal */
@@ -1067,10 +1100,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: max(16px, env(safe-area-inset-top))
-               max(16px, env(safe-area-inset-right))
-               max(16px, env(safe-area-inset-bottom))
-               max(16px, env(safe-area-inset-left));
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       background: var(--bg-modal-backdrop);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -1144,7 +1174,7 @@
       margin: 0 auto;
     }
 
-    .modal-body p + p {
+    .modal-body p+p {
       margin-top: 1.25em;
     }
 
@@ -1237,8 +1267,8 @@
       flex-direction: column;
       justify-content: space-between;
       transition: opacity 0.38s var(--ease-editorial),
-                  transform 0.45s var(--ease-editorial),
-                  var(--transition-theme);
+        transform 0.45s var(--ease-editorial),
+        var(--transition-theme);
       overflow: hidden;
     }
 
@@ -1247,13 +1277,11 @@
       content: "";
       position: absolute;
       inset: 84px 24px 56px;
-      background-image: repeating-linear-gradient(
-        180deg,
-        transparent 0px,
-        transparent 33px,
-        var(--border-card-line) 33px,
-        var(--border-card-line) 34px
-      );
+      background-image: repeating-linear-gradient(180deg,
+          transparent 0px,
+          transparent 33px,
+          var(--border-card-line) 33px,
+          var(--border-card-line) 34px);
       pointer-events: none;
       z-index: 0;
     }
@@ -1401,12 +1429,10 @@
       width: 170px;
       height: 170px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(248, 207, 120, 0.32) 0%,
-        rgba(197, 160, 89, 0.14) 42%,
-        transparent 72%
-      );
+      background: radial-gradient(circle,
+          rgba(248, 207, 120, 0.32) 0%,
+          rgba(197, 160, 89, 0.14) 42%,
+          transparent 72%);
       pointer-events: none;
       animation: haloFlicker 3.2s ease-in-out infinite alternate;
       transition: transform 0.6s ease, opacity 0.6s ease;
@@ -1431,13 +1457,11 @@
       width: 18px;
       height: 36px;
       border-radius: 50% 50% 45% 45% / 68% 68% 32% 32%;
-      background: radial-gradient(
-        ellipse at 50% 72%,
-        #FFF9E8 0%,
-        #F7CA65 44%,
-        #DF8238 82%,
-        rgba(198, 88, 52, 0.5) 100%
-      );
+      background: radial-gradient(ellipse at 50% 72%,
+          #FFF9E8 0%,
+          #F7CA65 44%,
+          #DF8238 82%,
+          rgba(198, 88, 52, 0.5) 100%);
       box-shadow:
         0 0 16px rgba(247, 202, 101, 0.72),
         0 0 34px rgba(197, 160, 89, 0.45);
@@ -1471,13 +1495,11 @@
       width: 22px;
       height: 92px;
       border-radius: 4px 4px 2px 2px;
-      background: linear-gradient(
-        90deg,
-        #EAE0D2 0%,
-        #FBF7F0 38%,
-        #E4D5C1 82%,
-        #D3BFA7 100%
-      );
+      background: linear-gradient(90deg,
+          #EAE0D2 0%,
+          #FBF7F0 38%,
+          #E4D5C1 82%,
+          #D3BFA7 100%);
       border: 1px solid rgba(197, 160, 89, 0.32);
       box-shadow: inset 0 6px 10px rgba(247, 202, 101, 0.25);
     }
@@ -1516,20 +1538,45 @@
     }
 
     @keyframes flameSway {
-      0% { transform: rotate(-2.5deg) scaleY(0.97) scaleX(1.01); }
-      35% { transform: rotate(1.8deg) scaleY(1.04) scaleX(0.96); }
-      70% { transform: rotate(-1.2deg) scaleY(0.99) scaleX(1.02); }
-      100% { transform: rotate(2.6deg) scaleY(1.03) scaleX(0.97); }
+      0% {
+        transform: rotate(-2.5deg) scaleY(0.97) scaleX(1.01);
+      }
+
+      35% {
+        transform: rotate(1.8deg) scaleY(1.04) scaleX(0.96);
+      }
+
+      70% {
+        transform: rotate(-1.2deg) scaleY(0.99) scaleX(1.02);
+      }
+
+      100% {
+        transform: rotate(2.6deg) scaleY(1.03) scaleX(0.97);
+      }
     }
 
     @keyframes flameInner {
-      0% { transform: translateX(-50%) scaleY(0.95); opacity: 0.92; }
-      100% { transform: translateX(-50%) scaleY(1.06); opacity: 1; }
+      0% {
+        transform: translateX(-50%) scaleY(0.95);
+        opacity: 0.92;
+      }
+
+      100% {
+        transform: translateX(-50%) scaleY(1.06);
+        opacity: 1;
+      }
     }
 
     @keyframes haloFlicker {
-      0% { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
-      100% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+      0% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.06);
+      }
     }
 
     .closing-wish {
@@ -1622,7 +1669,9 @@
         scroll-behavior: auto;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -1635,6 +1684,7 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Atmospheric Lighting & Pure SVG Paper-Grain Texture (Zero Images) -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
@@ -1652,26 +1702,16 @@
   <!-- Minimal Floating Controls: Background Song & Candlelight Mode -->
   <audio id="bgm-audio" src="song.mp4" loop preload="auto" playsinline></audio>
   <nav class="floating-controls" aria-label="Reading atmosphere controls">
-    <button
-      id="audio-toggle"
-      class="control-pill"
-      type="button"
-      aria-pressed="false"
-      aria-label="Toggle background music"
-    >
+    <button id="audio-toggle" class="control-pill" type="button" aria-pressed="false"
+      aria-label="Toggle background music">
       <span class="sound-waves" aria-hidden="true">
         <span></span><span></span><span></span>
       </span>
       <span id="audio-label">Music<span class="pill-label-extra">: Off</span></span>
     </button>
 
-    <button
-      id="theme-toggle"
-      class="control-pill"
-      type="button"
-      aria-pressed="false"
-      aria-label="Toggle Candlelight Mode"
-    >
+    <button id="theme-toggle" class="control-pill" type="button" aria-pressed="false"
+      aria-label="Toggle Candlelight Mode">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3c1.5 2.4 2.5 4.2 2.5 5.8a2.5 2.5 0 1 1-5 0C9.5 7.2 10.5 5.4 12 3z" />
         <rect x="9.5" y="13.5" width="5" height="7.5" rx="1" />
@@ -1700,7 +1740,7 @@
         <h1 class="hero-name">Supi</h1>
 
         <p class="hero-subtitle">
-          For the girl who makes ordinary days feel like poetry
+          For my girl who is my Home/Sukoon❤️
         </p>
 
         <a href="#main-letter" class="hero-cta">
@@ -1727,7 +1767,7 @@
       <div class="container container--narrow">
         <header class="section-header reveal">
           <span class="section-kicker">Chapter One</span>
-          <h2 class="section-title">A Letter for <em>Your Birthday</em></h2>
+          <h2 class="section-title">A Letter for <em>My Jaana</em></h2>
         </header>
 
         <article class="stationery-wrap reveal reveal-delay-1" aria-label="Main birthday letter">
@@ -1735,7 +1775,8 @@
             <!-- Hand-drawn inline SVG calligraphic flourish (zero image files) -->
             <div class="stationery-flourish" aria-hidden="true">
               <svg viewBox="0 0 180 44">
-                <path d="M12 22 C42 22, 54 8, 76 14 C88 17, 90 28, 90 28 C90 28, 92 17, 104 14 C126 8, 138 22, 168 22" stroke-width="1.1" />
+                <path d="M12 22 C42 22, 54 8, 76 14 C88 17, 90 28, 90 28 C90 28, 92 17, 104 14 C126 8, 138 22, 168 22"
+                  stroke-width="1.1" />
                 <path d="M58 26 C72 34, 84 32, 90 22 C96 32, 108 34, 122 26" stroke-width="0.9" stroke-opacity="0.7" />
                 <circle cx="90" cy="10" r="2.2" fill="currentColor" stroke="none" />
               </svg>
@@ -1751,22 +1792,38 @@
             <!-- CUSTOMIZE: Edit the paragraphs below with your own heartfelt words -->
             <div class="letter-body">
               <p>
-                Happy birthday, my love. Before the noise of the day begins and the messages start pouring in, I wanted to make a quiet corner of the world that belongs only to you—somewhere warm, unhurried, and filled with all the things I sometimes struggle to say out loud cleanly.
+                Happy birthday, my love. yeayy!! it's my future wife's birthday and u r looking so beautiful babe, I
+                cannot explain my mamoni {see naam sahi se likha h na?}. acha pata its ur first bday that i m
+                celebrating with u and there will be many more bdays to come which i would be celebrating with you..
+                can't wait for that day when i will be beside u and i want we together forever and ever and ever
+                sweetie.
               </p>
               <p>
-                Loving you has quietly rearranged the way I experience time. I still remember <span class="editable-placeholder">[insert your favorite memory of how you met or an early moment together]</span>, and how effortlessly you became the brightest part of my everyday routine.
+                Pata h there's always a reason mai kyun tumhe dekhkar kyun hasta hun, because seriousy u look mesmersing
+                with that beautiful body jaana. And I still remember that <span class="editable-placeholder">Our first
+                  short date we went na telling everyone that to do some work and we spent our desired quality time and
+                  we enjoyed that time.</span>, and my softie do u remember i said u that "u r less maintenance" on
+                someday when we used to talk in hostel, but pata h You shock me with ur act of love jaana!!.
               </p>
               <p>
-                There are so many small things about you that undo me in the best way—<span class="editable-placeholder">[mention 2 or 3 specific things she does that make you smile]</span>. Even on days that feel ordinary or heavy, one conversation with you makes everything soften into place.
+                There are so many things about you that shook me in the best way—<span class="editable-placeholder">like
+                  the love u do to me and ur nature ,our similarities like no one match with me so easily so u feels
+                  like home to me always.</span>. You are my strength do u know that supi cause i love u yaar ,u r my
+                jaan ,u r my that person to whom i can find among lacs of people.
               </p>
               <p>
-                As you step into this new year of your life, my deepest wish is that you always see yourself the way I see you: <span class="editable-placeholder">[write what you admire most about her strength, warmth, or spirit]</span>. I am endlessly proud of who you are, and so grateful that I get to walk beside you.
+                As you step into this new year of your life, my deepest wish is that you always see yourself the way I
+                see you: <span class="editable-placeholder"> Nahin dekh paoge pata h kyun because u always get into
+                  self-doubt whenever i talk to u about my choice but u don’t get that i was talking about u, jaana'
+                </span>. And Now baby do u know my last wish of this year which i want to complete next year like
+                wishlist that I just want to get u completely and u will be mine and all then i know i will be so
+                capable to do everything after getting u baby.
               </p>
             </div>
 
             <div class="letter-closing">
               <span class="letter-closing-phrase">With all the love in my heart,</span>
-              <span class="letter-closing-sign"><span class="editable-placeholder">[Your Name]</span></span>
+              <span class="letter-closing-sign"><span class="editable-placeholder">Your Aalu🥔</span></span>
             </div>
           </div>
         </article>
@@ -1786,7 +1843,7 @@
       <div class="container">
         <header class="section-header reveal">
           <span class="section-kicker">Chapter Two &middot; Five Sealed Notes</span>
-          <h2 class="section-title">The <em>“Open When…”</em> Collection</h2>
+          <h2 class="section-title">The <em>“Open When…”</em> Envelopes</h2>
           <p class="section-subtitle">
             Break a wax seal whenever the moment calls for it—today, or on any quiet evening to come.
           </p>
@@ -1838,19 +1895,10 @@
           </div>
 
           <div class="deck-controls">
-            <button
-              type="button"
-              class="deck-prev-btn"
-              id="prev-note-btn"
-              aria-label="Previous note"
-            >
+            <button type="button" class="deck-prev-btn" id="prev-note-btn" aria-label="Previous note">
               &#8592;
             </button>
-            <button
-              type="button"
-              class="btn-gold-outline"
-              id="next-note-btn"
-            >
+            <button type="button" class="btn-gold-outline" id="next-note-btn">
               <span>Next Note</span>
               <span aria-hidden="true">&#8594;</span>
             </button>
@@ -1869,13 +1917,8 @@
          ====================================================================== -->
     <section class="section closing-section" id="birthday-wish">
       <div class="container container--narrow">
-        <div
-          class="candle-altar reveal"
-          id="candle-altar"
-          role="button"
-          tabindex="0"
-          aria-label="A lit birthday candle. Tap to make a birthday wish."
-        >
+        <div class="candle-altar reveal" id="candle-altar" role="button" tabindex="0"
+          aria-label="A lit birthday candle. Tap to make a birthday wish.">
           <div class="candle-halo" aria-hidden="true"></div>
           <div class="candle-flame-wrap" aria-hidden="true">
             <div class="candle-flame-outer"></div>
@@ -1889,7 +1932,9 @@
 
         <!-- CUSTOMIZE: Edit your closing birthday wish below -->
         <p class="closing-wish reveal reveal-delay-1">
-          “May this year bring you gentle mornings, wild laughter, unshakeable peace, and <span class="editable-placeholder">[add one personal birthday wish for her year ahead]</span>. Every day with you is my favorite gift.”
+          “May this year bring you gentle mornings, wild laughter, unshakeable peace, and <span
+            class="editable-placeholder">[add one personal birthday wish for her year ahead]</span>. Every day with you
+          is my favorite gift.”
         </p>
 
         <!-- CUSTOMIZE: Replace [Your Name] with your name -->
@@ -1906,14 +1951,7 @@
   </main>
 
   <!-- Full-Screen Readable Letter Modal for Interactive Envelopes -->
-  <div
-    class="letter-modal"
-    id="letter-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    hidden
-  >
+  <div class="letter-modal" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-paper">
       <header class="modal-header">
         <span class="modal-numeral" id="modal-numeral">Envelope I</span>
@@ -2424,6 +2462,76 @@
 
       toggleBtn.addEventListener("click", toggleAudio);
     })();
+
+    /* ========================================================================
+       9. SLOW ROMANTIC SCROLL ANIMATION FOR "UNSEAL YOUR BIRTHDAY LETTERS"
+       Glides gently from the cover down to the main letter (~1.95s).
+       ======================================================================== */
+    (function initSlowHeroScroll() {
+      const cta = document.querySelector(".hero-cta");
+      const target = document.getElementById("main-letter");
+      if (!cta || !target) return;
+
+      let activeFrame = null;
+
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      cta.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
+        if (prefersReduced) {
+          window.scrollTo(0, targetTop);
+          return;
+        }
+
+        if (activeFrame) cancelAnimationFrame(activeFrame);
+
+        const startY = window.scrollY;
+        const distance = targetTop - startY;
+        const duration = 1950;
+        const startTime = performance.now();
+        const root = document.documentElement;
+        const prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+
+        function stopScroll() {
+          if (activeFrame) {
+            cancelAnimationFrame(activeFrame);
+            activeFrame = null;
+          }
+          root.style.scrollBehavior = prevBehavior;
+          window.removeEventListener("wheel", stopScroll);
+          window.removeEventListener("touchstart", stopScroll);
+        }
+
+        window.addEventListener("wheel", stopScroll, { passive: true, once: true });
+        window.addEventListener("touchstart", stopScroll, { passive: true, once: true });
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutQuart(progress);
+          window.scrollTo(0, startY + distance * eased);
+
+          if (progress < 1) {
+            activeFrame = requestAnimationFrame(step);
+          } else {
+            activeFrame = null;
+            root.style.scrollBehavior = prevBehavior;
+            window.removeEventListener("wheel", stopScroll);
+            window.removeEventListener("touchstart", stopScroll);
+          }
+        }
+
+        activeFrame = requestAnimationFrame(step);
+      });
+    })();
   </script>
 </body>
+
 </html>
