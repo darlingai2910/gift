@@ -1224,73 +1224,160 @@
     }
 
     /* ==========================================================================
-       SECTION 4: REASONS I ADORE YOU (LIBRARY / PRESSED-FLOWER KEEPSAKE DECK)
+       SECTION 4: REASONS I ADORE YOU (3D VOYAGE-STYLE KEEPSAKE SLIDER)
        ========================================================================== */
-    .deck-stage {
-      max-width: 560px;
+    .voyage-slider {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 24px);
+      padding: 16px 0 12px;
+    }
+
+    .slider--btn {
       position: relative;
-      padding-bottom: 18px;
+      z-index: 40;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      box-shadow: 0 6px 20px rgba(74, 28, 36, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.35s var(--ease-editorial),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s ease,
+                  var(--transition-theme);
     }
 
-    /* Stacked archival cards underneath */
-    .deck-stack-back {
+    .slider--btn:hover {
+      border-color: var(--gold);
+      transform: scale(1.07);
+      box-shadow: var(--shadow-glow-gold);
+    }
+
+    .slider--btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+    }
+
+    .voyage-slides__wrapper {
       position: relative;
-      z-index: 1;
-      perspective: 1200px;
+      width: min(480px, 100%);
+      perspective: 1400px;
+      transform-style: preserve-3d;
     }
 
-    .deck-stack-back::before,
-    .deck-stack-back::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--bg-paper-alt);
-      border: 1px solid var(--border-hairline);
-      border-radius: 3px;
-      transition: transform 0.48s var(--ease-editorial), var(--transition-theme);
+    .voyage-slides {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
     }
 
-    .deck-stack-back::before {
-      transform: translateY(10px) rotate(-1.6deg) scale(0.985);
-      z-index: -2;
-      box-shadow: var(--shadow-paper);
+    .voyage-slide {
+      grid-area: 1 / 1;
+      width: 100%;
+      --slide-tx: 0%;
+      --slide-tz: 0px;
+      --slide-ry: 0deg;
+      --slide-scale: 1;
+      transform: translateX(var(--slide-tx)) translateZ(var(--slide-tz)) rotateY(var(--slide-ry)) scale(var(--slide-scale));
+      transform-style: preserve-3d;
+      transition: transform 0.85s var(--ease-editorial),
+                  opacity 0.75s var(--ease-editorial),
+                  filter 0.75s var(--ease-editorial);
+      will-change: transform, opacity;
+      user-select: none;
     }
 
-    .deck-stack-back::after {
-      transform: translateY(5px) rotate(1.1deg) scale(0.992);
-      z-index: -1;
+    .voyage-slide[data-current] {
+      --slide-tx: 0%;
+      --slide-tz: 0px;
+      --slide-ry: 0deg;
+      --slide-scale: 1;
+      opacity: 1;
+      filter: brightness(1);
+      pointer-events: auto;
     }
 
-    .deck-stack-back.is-shuffling::before {
-      transform: translateY(5px) rotate(-0.5deg) scale(0.992);
+    .voyage-slide[data-previous] {
+      --slide-tx: -84%;
+      --slide-tz: -90px;
+      --slide-ry: 34deg;
+      --slide-scale: 0.84;
+      opacity: 0.56;
+      filter: brightness(0.92);
+      cursor: pointer;
     }
 
-    .deck-stack-back.is-shuffling::after {
-      transform: translateY(1px) rotate(0.2deg) scale(0.998);
+    .voyage-slide[data-next] {
+      --slide-tx: 84%;
+      --slide-tz: -90px;
+      --slide-ry: -34deg;
+      --slide-scale: 0.84;
+      opacity: 0.56;
+      filter: brightness(0.92);
+      cursor: pointer;
+    }
+
+    .voyage-slide[data-previous]:hover,
+    .voyage-slide[data-next]:hover {
+      opacity: 0.76;
+    }
+
+    .voyage-slide[data-hidden] {
+      --slide-tx: 0%;
+      --slide-tz: -220px;
+      --slide-ry: 0deg;
+      --slide-scale: 0.72;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .voyage-slide__inner {
+      width: 100%;
+      transform-style: preserve-3d;
+      transform: perspective(1100px) rotateX(var(--rotX, 0deg)) rotateY(var(--rotY, 0deg));
+      transition: transform 0.15s ease-out;
     }
 
     .keepsake-card {
       position: relative;
       background: var(--bg-paper);
+      background-image: radial-gradient(
+        circle at calc(50% + var(--bgPosX, 0%)) calc(50% + var(--bgPosY, 0%)),
+        rgba(197, 160, 89, 0.12) 0%,
+        transparent 62%
+      );
       border: 1px solid var(--border-gold);
       border-radius: 3px;
       box-shadow: var(--shadow-paper);
-      padding: clamp(28px, 5.5vw, 46px) clamp(24px, 5vw, 44px);
-      min-height: 360px;
+      padding: clamp(28px, 5vw, 44px) clamp(22px, 4.5vw, 40px);
+      min-height: 390px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transform-origin: center 75%;
-      will-change: transform, opacity;
-      transition: opacity 0.46s var(--ease-editorial),
-        transform 0.52s var(--ease-editorial),
-        var(--transition-theme);
+      transform-style: preserve-3d;
+      transition: var(--transition-theme), box-shadow 0.5s ease;
       overflow: hidden;
     }
 
-    .keepsake-card:hover {
-      transform: translateY(-3px);
+    .voyage-slide[data-current] .keepsake-card {
+      box-shadow: var(--shadow-paper), var(--shadow-glow-gold);
     }
 
     /* Library card horizontal ruling lines */
@@ -1307,28 +1394,48 @@
       z-index: 0;
     }
 
-    .keepsake-card.is-leaving-next {
-      opacity: 0;
-      transform: translateX(-115px) translateY(-16px) rotate(-6.5deg) scale(0.94);
-      transition: opacity 0.3s ease-in, transform 0.32s cubic-bezier(0.32, 0, 0.67, 0);
+    /* Staggered text & botanical entrance matching Voyage slide-info */
+    .slide-info--text {
+      overflow: hidden;
     }
 
-    .keepsake-card.is-leaving-prev {
-      opacity: 0;
-      transform: translateX(115px) translateY(-16px) rotate(6.5deg) scale(0.94);
-      transition: opacity 0.3s ease-in, transform 0.32s cubic-bezier(0.32, 0, 0.67, 0);
+    .slide-info--text > .slide-info--line,
+    .keepsake-botanical-wrap {
+      display: block;
+      transition: transform 0.72s var(--ease-editorial), opacity 0.65s ease;
     }
 
-    .keepsake-card.is-prep-next {
-      opacity: 0;
-      transform: translateX(74px) translateY(14px) rotate(4deg) scale(0.95);
-      transition: none !important;
+    .voyage-slide:not([data-current]) .keepsake-botanical-wrap {
+      opacity: 0.45;
+      transform: translateY(10px) scale(0.94);
     }
 
-    .keepsake-card.is-prep-prev {
-      opacity: 0;
-      transform: translateX(-74px) translateY(14px) rotate(-4deg) scale(0.95);
-      transition: none !important;
+    .voyage-slide[data-current] .keepsake-botanical-wrap {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.08s;
+    }
+
+    .voyage-slide:not([data-current]) [data-title] > .slide-info--line {
+      opacity: 0.35;
+      transform: translateY(16px);
+    }
+
+    .voyage-slide[data-current] [data-title] > .slide-info--line {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.14s;
+    }
+
+    .voyage-slide:not([data-current]) [data-description] > .slide-info--line {
+      opacity: 0.35;
+      transform: translateY(18px);
+    }
+
+    .voyage-slide[data-current] [data-description] > .slide-info--line {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.22s;
     }
 
     .keepsake-top {
@@ -1339,7 +1446,7 @@
       justify-content: space-between;
       padding-bottom: 14px;
       border-bottom: 1.5px double var(--border-gold);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .keepsake-index {
@@ -1364,13 +1471,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 8px 0 18px;
+      padding: 6px 0 16px;
+      transform: translateZ(24px);
     }
 
     .botanical-svg {
-      width: 68px;
-      height: 68px;
-      margin-bottom: 18px;
+      width: 66px;
+      height: 66px;
+      margin-bottom: 16px;
       color: var(--dusty-rose);
       opacity: 0.88;
     }
@@ -1396,10 +1504,10 @@
     }
 
     .keepsake-note-text {
-      font-size: clamp(0.98rem, 1.8vw, 1.05rem);
+      font-size: clamp(0.96rem, 1.8vw, 1.04rem);
       line-height: 1.84;
       color: var(--text-body);
-      max-width: 44ch;
+      max-width: 42ch;
     }
 
     .keepsake-bottom {
@@ -1417,28 +1525,42 @@
     }
 
     .deck-controls {
-      margin-top: 26px;
+      margin-top: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
     }
 
-    .deck-prev-btn {
-      min-height: 44px;
-      min-width: 44px;
-      padding: 10px 14px;
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      color: var(--text-muted);
-      font-family: var(--font-ui);
-      font-size: 0.75rem;
-      transition: border-color 0.3s ease, color 0.3s ease;
-    }
+    @media (max-width: 760px) {
+      .voyage-slider {
+        gap: 6px;
+      }
 
-    .deck-prev-btn:hover {
-      border-color: var(--gold);
-      color: var(--text-primary);
+      .voyage-slides__wrapper {
+        width: min(350px, calc(100% - 76px));
+      }
+
+      .voyage-slide[data-previous] {
+        --slide-tx: -52%;
+        --slide-tz: -110px;
+        --slide-ry: 38deg;
+        --slide-scale: 0.74;
+        opacity: 0.38;
+      }
+
+      .voyage-slide[data-next] {
+        --slide-tx: 52%;
+        --slide-tz: -110px;
+        --slide-ry: -38deg;
+        --slide-scale: 0.74;
+        opacity: 0.38;
+      }
+
+      .slider--btn {
+        width: 40px;
+        height: 40px;
+      }
     }
 
     /* ========================================================================
@@ -2010,11 +2132,11 @@
     </div>
 
     <!-- ======================================================================
-         SECTION 4: REASONS I ADORE YOU (TYPOGRAPHIC KEEPSAKE DECK)
+         SECTION 4: REASONS I ADORE YOU (3D VOYAGE-STYLE KEEPSAKE SLIDER)
          CUSTOMIZE: Edit `KEEPSAKE_NOTES` in the <script> section below.
          ====================================================================== -->
     <section class="section" id="adoration-deck">
-      <div class="container container--narrow">
+      <div class="container">
         <header class="section-header reveal">
           <span class="section-kicker">Chapter Three &middot; Pressed-Flower Archive</span>
           <h2 class="section-title">Reasons I <em>Adore You</em></h2>
@@ -2023,35 +2145,31 @@
           </p>
         </header>
 
-        <div class="deck-stage reveal reveal-delay-1">
-          <div class="deck-stack-back">
-            <article class="keepsake-card" id="keepsake-card" aria-live="polite">
-              <div class="keepsake-top">
-                <span class="keepsake-index" id="keepsake-index">Note No. 01 / 07</span>
-                <span class="keepsake-label">Archival Keepsake</span>
-              </div>
+        <div class="voyage-slider reveal reveal-delay-1" aria-roledescription="carousel" aria-label="Reasons I adore you cards">
+          <button type="button" class="slider--btn slider--btn__prev" id="prev-note-btn" aria-label="Previous note">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
 
-              <div class="keepsake-middle">
-                <div id="keepsake-botanical" aria-hidden="true"></div>
-                <h3 class="keepsake-note-title" id="keepsake-title"></h3>
-                <p class="keepsake-note-text" id="keepsake-text"></p>
-              </div>
-
-              <div class="keepsake-bottom">
-                <span>Catalogued for Supi</span>
-              </div>
-            </article>
+          <div class="voyage-slides__wrapper">
+            <div class="voyage-slides" id="voyage-slides">
+              <!-- Cards rendered dynamically from KEEPSAKE_NOTES -->
+            </div>
           </div>
 
-          <div class="deck-controls">
-            <button type="button" class="deck-prev-btn" id="prev-note-btn" aria-label="Previous note">
-              &#8592;
-            </button>
-            <button type="button" class="btn-gold-outline" id="next-note-btn">
-              <span>Next Note</span>
-              <span aria-hidden="true">&#8594;</span>
-            </button>
-          </div>
+          <button type="button" class="slider--btn slider--btn__next" id="next-note-arrow-btn" aria-label="Next note">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="deck-controls reveal reveal-delay-2">
+          <button type="button" class="btn-gold-outline" id="next-note-btn">
+            <span>Next Note</span>
+            <span aria-hidden="true">&#8594;</span>
+          </button>
         </div>
       </div>
     </section>
@@ -2446,80 +2564,188 @@
     })();
 
     /* ========================================================================
-       3. REASONS I ADORE YOU (INTERACTIVE KEEPSAKE DECK WITH DYNAMIC MOTION)
+       3. REASONS I ADORE YOU (3D VOYAGE-STYLE KEEPSAKE SLIDER + POINTER TILT)
        ======================================================================== */
     (function initKeepsakeDeck() {
-      const stackEl = document.querySelector(".deck-stack-back");
-      const cardEl = document.getElementById("keepsake-card");
-      const indexEl = document.getElementById("keepsake-index");
-      const botanicalEl = document.getElementById("keepsake-botanical");
-      const titleEl = document.getElementById("keepsake-title");
-      const textEl = document.getElementById("keepsake-text");
-      const nextBtn = document.getElementById("next-note-btn");
+      const slidesContainer = document.getElementById("voyage-slides");
       const prevBtn = document.getElementById("prev-note-btn");
+      const nextArrowBtn = document.getElementById("next-note-arrow-btn");
+      const nextBtn = document.getElementById("next-note-btn");
+      if (!slidesContainer || KEEPSAKE_NOTES.length === 0) return;
+
+      const wrap = (n, max) => ((n % max) + max) % max;
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      class Vec2 {
+        constructor(x = 0, y = 0) {
+          this.x = x;
+          this.y = y;
+        }
+        set(x, y) {
+          this.x = x;
+          this.y = y;
+        }
+        lerp(v, t) {
+          this.x = lerp(this.x, v.x, t);
+          this.y = lerp(this.y, v.y, t);
+        }
+      }
+
+      const tiltCallbacks = [];
+      let rafRunning = false;
+
+      function runTiltRaf() {
+        if (tiltCallbacks.length === 0) {
+          rafRunning = false;
+          return;
+        }
+        for (const fn of tiltCallbacks) fn();
+        requestAnimationFrame(runTiltRaf);
+      }
+
+      function attachTilt(slideEl, innerEl) {
+        if (prefersReduced) return;
+        let lerpAmount = 0.06;
+        const rotDeg = { current: new Vec2(), target: new Vec2() };
+        const bgPos = { current: new Vec2(), target: new Vec2() };
+
+        tiltCallbacks.push(() => {
+          if (!slideEl.hasAttribute("data-current")) {
+            rotDeg.target.set(0, 0);
+            bgPos.target.set(0, 0);
+          }
+          rotDeg.current.lerp(rotDeg.target, lerpAmount);
+          bgPos.current.lerp(bgPos.target, lerpAmount);
+
+          innerEl.style.setProperty("--rotX", rotDeg.current.y.toFixed(2) + "deg");
+          innerEl.style.setProperty("--rotY", rotDeg.current.x.toFixed(2) + "deg");
+          innerEl.style.setProperty("--bgPosX", bgPos.current.x.toFixed(2) + "%");
+          innerEl.style.setProperty("--bgPosY", bgPos.current.y.toFixed(2) + "%");
+        });
+
+        slideEl.addEventListener("mousemove", (e) => {
+          if (!slideEl.hasAttribute("data-current")) return;
+          lerpAmount = 0.1;
+          const rect = slideEl.getBoundingClientRect();
+          const ox = (e.clientX - rect.left - rect.width * 0.5) / (Math.PI * 5);
+          const oy = -(e.clientY - rect.top - rect.height * 0.5) / (Math.PI * 6);
+          rotDeg.target.set(ox, oy);
+          bgPos.target.set(-ox * 1.4, oy * 1.4);
+        });
+
+        slideEl.addEventListener("mouseleave", () => {
+          lerpAmount = 0.06;
+          rotDeg.target.set(0, 0);
+          bgPos.target.set(0, 0);
+        });
+      }
+
+      const total = KEEPSAKE_NOTES.length;
+      const slideEls = KEEPSAKE_NOTES.map((note, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const totalStr = String(total).padStart(2, "0");
+
+        const slide = document.createElement("div");
+        slide.className = "voyage-slide";
+        slide.innerHTML = `
+          <div class="voyage-slide__inner">
+            <article class="keepsake-card" aria-label="Note ${num} of ${totalStr}: ${note.title}">
+              <div class="keepsake-top">
+                <span class="keepsake-index">Note No. ${num} / ${totalStr}</span>
+                <span class="keepsake-label">Archival Keepsake</span>
+              </div>
+
+              <div class="keepsake-middle">
+                <div class="keepsake-botanical-wrap" aria-hidden="true">
+                  ${BOTANICAL_SVGS[note.botanical] || BOTANICAL_SVGS.rose}
+                </div>
+                <div data-title class="slide-info--text">
+                  <h3 class="keepsake-note-title slide-info--line">${note.title}</h3>
+                </div>
+                <div data-description class="slide-info--text">
+                  <p class="keepsake-note-text slide-info--line">${note.text}</p>
+                </div>
+              </div>
+
+              <div class="keepsake-bottom">
+                <span>Catalogued for Supi</span>
+              </div>
+            </article>
+          </div>
+        `;
+
+        const inner = slide.querySelector(".voyage-slide__inner");
+        attachTilt(slide, inner);
+
+        slide.addEventListener("click", () => {
+          if (slide.hasAttribute("data-next")) change(1);
+          else if (slide.hasAttribute("data-previous")) change(-1);
+        });
+
+        slidesContainer.appendChild(slide);
+        return slide;
+      });
+
+      if (tiltCallbacks.length > 0 && !rafRunning) {
+        rafRunning = true;
+        requestAnimationFrame(runTiltRaf);
+      }
 
       let currentIdx = 0;
-      let isAnimating = false;
+
+      function applyPositions(direction = 0) {
+        const prevIdx = wrap(currentIdx - 1, total);
+        const nextIdx = wrap(currentIdx + 1, total);
+
+        slideEls.forEach((el, i) => {
+          el.removeAttribute("data-current");
+          el.removeAttribute("data-previous");
+          el.removeAttribute("data-next");
+          el.removeAttribute("data-hidden");
+
+          if (i === currentIdx) {
+            el.setAttribute("data-current", "");
+            el.style.zIndex = "20";
+            el.setAttribute("aria-hidden", "false");
+          } else if (i === prevIdx) {
+            el.setAttribute("data-previous", "");
+            el.style.zIndex = direction === 1 ? "30" : "10";
+            el.setAttribute("aria-hidden", "true");
+          } else if (i === nextIdx) {
+            el.setAttribute("data-next", "");
+            el.style.zIndex = direction === -1 ? "30" : "10";
+            el.setAttribute("aria-hidden", "true");
+          } else {
+            el.setAttribute("data-hidden", "");
+            el.style.zIndex = "1";
+            el.setAttribute("aria-hidden", "true");
+          }
+        });
+      }
+
+      function change(direction) {
+        currentIdx = wrap(currentIdx + direction, total);
+        applyPositions(direction);
+      }
+
+      applyPositions(0);
+
+      if (prevBtn) prevBtn.addEventListener("click", () => change(-1));
+      if (nextArrowBtn) nextArrowBtn.addEventListener("click", () => change(1));
+      if (nextBtn) nextBtn.addEventListener("click", () => change(1));
+
       let touchStartX = null;
-
-      function formatIndex(idx) {
-        const num = String(idx + 1).padStart(2, "0");
-        const total = String(KEEPSAKE_NOTES.length).padStart(2, "0");
-        return `Note No. ${num} / ${total}`;
-      }
-
-      function renderCard(idx) {
-        const note = KEEPSAKE_NOTES[idx];
-        indexEl.textContent = formatIndex(idx);
-        botanicalEl.innerHTML = BOTANICAL_SVGS[note.botanical] || BOTANICAL_SVGS.rose;
-        titleEl.textContent = note.title;
-        textEl.innerHTML = note.text;
-      }
-
-      function goToCard(nextIdx, direction) {
-        if (isAnimating) return;
-        isAnimating = true;
-
-        const dir = direction || (nextIdx >= currentIdx ? "next" : "prev");
-        const leaveClass = dir === "next" ? "is-leaving-next" : "is-leaving-prev";
-        const prepClass = dir === "next" ? "is-prep-next" : "is-prep-prev";
-
-        cardEl.classList.add(leaveClass);
-        if (stackEl) stackEl.classList.add("is-shuffling");
-
-        setTimeout(() => {
-          currentIdx = (nextIdx + KEEPSAKE_NOTES.length) % KEEPSAKE_NOTES.length;
-          renderCard(currentIdx);
-
-          cardEl.classList.remove(leaveClass);
-          cardEl.classList.add(prepClass);
-          void cardEl.offsetWidth;
-
-          requestAnimationFrame(() => {
-            cardEl.classList.remove(prepClass);
-            if (stackEl) stackEl.classList.remove("is-shuffling");
-            setTimeout(() => {
-              isAnimating = false;
-            }, 460);
-          });
-        }, 300);
-      }
-
-      renderCard(0);
-
-      nextBtn.addEventListener("click", () => goToCard(currentIdx + 1, "next"));
-      prevBtn.addEventListener("click", () => goToCard(currentIdx - 1, "prev"));
-
-      cardEl.addEventListener("touchstart", (e) => {
+      slidesContainer.addEventListener("touchstart", (e) => {
         if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
       }, { passive: true });
 
-      cardEl.addEventListener("touchend", (e) => {
+      slidesContainer.addEventListener("touchend", (e) => {
         if (touchStartX === null || e.changedTouches.length === 0) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         touchStartX = null;
-        if (Math.abs(dx) > 42) {
-          goToCard(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? "next" : "prev");
+        if (Math.abs(dx) > 40) {
+          change(dx < 0 ? 1 : -1);
         }
       }, { passive: true });
     })();
