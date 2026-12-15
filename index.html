@@ -323,6 +323,7 @@
     .section {
       padding: clamp(72px, 11vw, 132px) clamp(20px, 5vw, 48px);
       position: relative;
+      overflow-x: clip;
     }
 
     .container {
@@ -613,6 +614,12 @@
       font-size: 0.9rem;
       color: var(--gold);
       transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .hero-cta.is-unsealing {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: var(--shadow-glow-gold);
+      background: rgba(197, 160, 89, 0.22);
     }
 
     .hero-cta:hover .hero-cta-arrow {
@@ -1230,6 +1237,7 @@
     .deck-stack-back {
       position: relative;
       z-index: 1;
+      perspective: 1200px;
     }
 
     .deck-stack-back::before,
@@ -1240,7 +1248,7 @@
       background: var(--bg-paper-alt);
       border: 1px solid var(--border-hairline);
       border-radius: 3px;
-      transition: var(--transition-theme);
+      transition: transform 0.48s var(--ease-editorial), var(--transition-theme);
     }
 
     .deck-stack-back::before {
@@ -1254,6 +1262,14 @@
       z-index: -1;
     }
 
+    .deck-stack-back.is-shuffling::before {
+      transform: translateY(5px) rotate(-0.5deg) scale(0.992);
+    }
+
+    .deck-stack-back.is-shuffling::after {
+      transform: translateY(1px) rotate(0.2deg) scale(0.998);
+    }
+
     .keepsake-card {
       position: relative;
       background: var(--bg-paper);
@@ -1265,10 +1281,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: opacity 0.38s var(--ease-editorial),
-        transform 0.45s var(--ease-editorial),
+      transform-origin: center 75%;
+      will-change: transform, opacity;
+      transition: opacity 0.46s var(--ease-editorial),
+        transform 0.52s var(--ease-editorial),
         var(--transition-theme);
       overflow: hidden;
+    }
+
+    .keepsake-card:hover {
+      transform: translateY(-3px);
     }
 
     /* Library card horizontal ruling lines */
@@ -1285,9 +1307,28 @@
       z-index: 0;
     }
 
-    .keepsake-card.is-transitioning {
+    .keepsake-card.is-leaving-next {
       opacity: 0;
-      transform: translateY(10px) scale(0.985);
+      transform: translateX(-115px) translateY(-16px) rotate(-6.5deg) scale(0.94);
+      transition: opacity 0.3s ease-in, transform 0.32s cubic-bezier(0.32, 0, 0.67, 0);
+    }
+
+    .keepsake-card.is-leaving-prev {
+      opacity: 0;
+      transform: translateX(115px) translateY(-16px) rotate(6.5deg) scale(0.94);
+      transition: opacity 0.3s ease-in, transform 0.32s cubic-bezier(0.32, 0, 0.67, 0);
+    }
+
+    .keepsake-card.is-prep-next {
+      opacity: 0;
+      transform: translateX(74px) translateY(14px) rotate(4deg) scale(0.95);
+      transition: none !important;
+    }
+
+    .keepsake-card.is-prep-prev {
+      opacity: 0;
+      transform: translateX(-74px) translateY(14px) rotate(-4deg) scale(0.95);
+      transition: none !important;
     }
 
     .keepsake-top {
@@ -1851,10 +1892,10 @@
           For my girl who is my Home/Sukoon❤️
         </p>
 
-        <a href="#main-letter" class="hero-cta">
+        <button type="button" class="hero-cta" id="unseal-cta">
           <span>Unseal Your Birthday Letters</span>
           <span class="hero-cta-arrow" aria-hidden="true">&#8595;</span>
-        </a>
+        </button>
       </div>
 
       <div class="hero-scroll-hint" aria-hidden="true">
@@ -2080,7 +2121,7 @@
         </div>
 
         <p class="footer-colophon reveal reveal-delay-3">
-          17th December &middot; Written with love for Supi
+          Written with love for Supi
         </p>
       </div>
     </section>
@@ -2405,9 +2446,10 @@
     })();
 
     /* ========================================================================
-       3. REASONS I ADORE YOU (INTERACTIVE KEEPSAKE DECK)
+       3. REASONS I ADORE YOU (INTERACTIVE KEEPSAKE DECK WITH DYNAMIC MOTION)
        ======================================================================== */
     (function initKeepsakeDeck() {
+      const stackEl = document.querySelector(".deck-stack-back");
       const cardEl = document.getElementById("keepsake-card");
       const indexEl = document.getElementById("keepsake-index");
       const botanicalEl = document.getElementById("keepsake-botanical");
@@ -2418,6 +2460,7 @@
 
       let currentIdx = 0;
       let isAnimating = false;
+      let touchStartX = null;
 
       function formatIndex(idx) {
         const num = String(idx + 1).padStart(2, "0");
@@ -2433,23 +2476,52 @@
         textEl.innerHTML = note.text;
       }
 
-      function goToCard(nextIdx) {
+      function goToCard(nextIdx, direction) {
         if (isAnimating) return;
         isAnimating = true;
-        cardEl.classList.add("is-transitioning");
+
+        const dir = direction || (nextIdx >= currentIdx ? "next" : "prev");
+        const leaveClass = dir === "next" ? "is-leaving-next" : "is-leaving-prev";
+        const prepClass = dir === "next" ? "is-prep-next" : "is-prep-prev";
+
+        cardEl.classList.add(leaveClass);
+        if (stackEl) stackEl.classList.add("is-shuffling");
 
         setTimeout(() => {
           currentIdx = (nextIdx + KEEPSAKE_NOTES.length) % KEEPSAKE_NOTES.length;
           renderCard(currentIdx);
-          cardEl.classList.remove("is-transitioning");
-          isAnimating = false;
-        }, 250);
+
+          cardEl.classList.remove(leaveClass);
+          cardEl.classList.add(prepClass);
+          void cardEl.offsetWidth;
+
+          requestAnimationFrame(() => {
+            cardEl.classList.remove(prepClass);
+            if (stackEl) stackEl.classList.remove("is-shuffling");
+            setTimeout(() => {
+              isAnimating = false;
+            }, 460);
+          });
+        }, 300);
       }
 
       renderCard(0);
 
-      nextBtn.addEventListener("click", () => goToCard(currentIdx + 1));
-      prevBtn.addEventListener("click", () => goToCard(currentIdx - 1));
+      nextBtn.addEventListener("click", () => goToCard(currentIdx + 1, "next"));
+      prevBtn.addEventListener("click", () => goToCard(currentIdx - 1, "prev"));
+
+      cardEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      cardEl.addEventListener("touchend", (e) => {
+        if (touchStartX === null || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 42) {
+          goToCard(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? "next" : "prev");
+        }
+      }, { passive: true });
     })();
 
     /* ========================================================================
@@ -2768,14 +2840,15 @@
 
     /* ========================================================================
        9. SLOW ROMANTIC SCROLL ANIMATION FOR "UNSEAL YOUR BIRTHDAY LETTERS"
-       Glides gently from the cover down to the main letter (~3.2s).
+       Pauses briefly on unseal (~280ms), then glides gently (~3.2s) to letter.
        ======================================================================== */
     (function initSlowHeroScroll() {
-      const cta = document.querySelector(".hero-cta");
+      const cta = document.getElementById("unseal-cta") || document.querySelector(".hero-cta");
       const target = document.getElementById("main-letter");
       if (!cta || !target) return;
 
       let activeFrame = null;
+      let delayTimer = null;
 
       function easeInOutSine(t) {
         return -(Math.cos(Math.PI * t) - 1) / 2;
@@ -2792,49 +2865,51 @@
       cta.addEventListener("click", (e) => {
         e.preventDefault();
 
-        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY;
-
-        if (prefersReduced) {
-          jumpInstant(targetTop);
-          return;
-        }
-
+        if (delayTimer) clearTimeout(delayTimer);
         if (activeFrame) cancelAnimationFrame(activeFrame);
 
-        const startY = window.scrollY;
-        const distance = targetTop - startY;
-        const duration = 3200;
-        const startTime = performance.now();
+        cta.classList.add("is-unsealing");
 
-        function stopScroll() {
-          if (activeFrame) {
-            cancelAnimationFrame(activeFrame);
-            activeFrame = null;
-          }
-          window.removeEventListener("wheel", stopScroll);
-          window.removeEventListener("touchstart", stopScroll);
-        }
+        delayTimer = setTimeout(() => {
+          delayTimer = null;
+          cta.classList.remove("is-unsealing");
 
-        window.addEventListener("wheel", stopScroll, { passive: true, once: true });
-        window.addEventListener("touchstart", stopScroll, { passive: true, once: true });
+          const startY = window.scrollY || window.pageYOffset || 0;
+          const targetTop = target.getBoundingClientRect().top + startY;
+          const distance = targetTop - startY;
+          const duration = 3200;
+          let startTime = null;
 
-        function step(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = easeInOutSine(progress);
-          jumpInstant(startY + distance * eased);
-
-          if (progress < 1) {
-            activeFrame = requestAnimationFrame(step);
-          } else {
-            activeFrame = null;
+          function stopScroll() {
+            if (activeFrame) {
+              cancelAnimationFrame(activeFrame);
+              activeFrame = null;
+            }
             window.removeEventListener("wheel", stopScroll);
             window.removeEventListener("touchstart", stopScroll);
           }
-        }
 
-        activeFrame = requestAnimationFrame(step);
+          window.addEventListener("wheel", stopScroll, { passive: true, once: true });
+          window.addEventListener("touchstart", stopScroll, { passive: true, once: true });
+
+          function step(now) {
+            if (startTime === null) startTime = now;
+            const elapsed = Math.max(0, now - startTime);
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = easeInOutSine(progress);
+            jumpInstant(startY + distance * eased);
+
+            if (progress < 1) {
+              activeFrame = requestAnimationFrame(step);
+            } else {
+              activeFrame = null;
+              window.removeEventListener("wheel", stopScroll);
+              window.removeEventListener("touchstart", stopScroll);
+            }
+          }
+
+          activeFrame = requestAnimationFrame(step);
+        }, 280);
       });
     })();
   </script>
