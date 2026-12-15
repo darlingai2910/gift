@@ -125,7 +125,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -1425,19 +1424,24 @@
       width: 118%;
       height: 135%;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(197, 160, 89, 0.22) 0%,
-        rgba(184, 107, 119, 0.1) 45%,
-        transparent 72%
-      );
+      background: radial-gradient(circle,
+          rgba(197, 160, 89, 0.22) 0%,
+          rgba(184, 107, 119, 0.1) 45%,
+          transparent 72%);
       pointer-events: none;
       animation: giftHaloPulse 4s ease-in-out infinite alternate;
     }
 
     @keyframes giftHaloPulse {
-      0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.97); }
-      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+      0% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(0.97);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.04);
+      }
     }
 
     .gift-envelope-btn {
@@ -1464,14 +1468,12 @@
       position: absolute;
       pointer-events: none;
       z-index: 4;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(197, 160, 89, 0.35),
-        rgba(232, 204, 142, 0.52),
-        rgba(197, 160, 89, 0.35),
-        transparent
-      );
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(197, 160, 89, 0.35),
+          rgba(232, 204, 142, 0.52),
+          rgba(197, 160, 89, 0.35),
+          transparent);
     }
 
     .gift-ribbon-h {
@@ -1490,14 +1492,12 @@
       left: 50%;
       width: 10px;
       transform: translateX(-50%);
-      background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(197, 160, 89, 0.32),
-        rgba(232, 204, 142, 0.48),
-        rgba(197, 160, 89, 0.32),
-        transparent
-      );
+      background: linear-gradient(180deg,
+          transparent,
+          rgba(197, 160, 89, 0.32),
+          rgba(232, 204, 142, 0.48),
+          rgba(197, 160, 89, 0.32),
+          transparent);
       border-left: 1px solid rgba(197, 160, 89, 0.35);
       border-right: 1px solid rgba(197, 160, 89, 0.35);
     }
@@ -1527,14 +1527,12 @@
       aspect-ratio: 3 / 4;
       padding: 12px;
       border-radius: 6px;
-      background: linear-gradient(
-        145deg,
-        #DFC07C 0%,
-        #9E7A36 28%,
-        #C9A55C 52%,
-        #8A6728 78%,
-        #E2C483 100%
-      );
+      background: linear-gradient(145deg,
+          #DFC07C 0%,
+          #9E7A36 28%,
+          #C9A55C 52%,
+          #8A6728 78%,
+          #E2C483 100%);
       box-shadow:
         0 20px 50px rgba(24, 6, 10, 0.42),
         0 0 38px rgba(197, 160, 89, 0.28),
@@ -1563,10 +1561,28 @@
       pointer-events: none;
     }
 
-    .mirror-corner--tl { top: 8px; left: 8px; }
-    .mirror-corner--tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .mirror-corner--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .mirror-corner--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+    .mirror-corner--tl {
+      top: 8px;
+      left: 8px;
+    }
+
+    .mirror-corner--tr {
+      top: 8px;
+      right: 8px;
+      transform: scaleX(-1);
+    }
+
+    .mirror-corner--bl {
+      bottom: 8px;
+      left: 8px;
+      transform: scaleY(-1);
+    }
+
+    .mirror-corner--br {
+      bottom: 8px;
+      right: 8px;
+      transform: scale(-1, -1);
+    }
 
     .mirror-glass {
       position: relative;
@@ -1574,12 +1590,10 @@
       height: 100%;
       border-radius: 3px;
       overflow: hidden;
-      background: radial-gradient(
-        circle at 50% 42%,
-        #3F1921 0%,
-        #230C11 65%,
-        #16070A 100%
-      );
+      background: radial-gradient(circle at 50% 42%,
+          #3F1921 0%,
+          #230C11 65%,
+          #16070A 100%);
       border: 1px solid rgba(255, 244, 214, 0.45);
       box-shadow: inset 0 0 28px rgba(12, 3, 6, 0.65);
     }
@@ -1606,19 +1620,15 @@
       pointer-events: none;
       z-index: 2;
       background:
-        linear-gradient(
-          128deg,
+        linear-gradient(128deg,
           rgba(255, 250, 238, 0.16) 0%,
           rgba(255, 250, 238, 0.04) 24%,
           transparent 42%,
           transparent 72%,
-          rgba(197, 160, 89, 0.09) 100%
-        ),
-        radial-gradient(
-          ellipse at center,
+          rgba(197, 160, 89, 0.09) 100%),
+        radial-gradient(ellipse at center,
           transparent 58%,
-          rgba(32, 10, 15, 0.34) 100%
-        );
+          rgba(32, 10, 15, 0.34) 100%);
     }
 
     .mirror-fallback {
@@ -1988,7 +1998,6 @@
 
               <div class="keepsake-bottom">
                 <span>Catalogued for Supi</span>
-                <span>17 &middot; XII</span>
               </div>
             </article>
           </div>
@@ -2023,12 +2032,8 @@
 
         <div class="gift-envelope-wrap reveal">
           <div class="gift-envelope-halo" aria-hidden="true"></div>
-          <button
-            type="button"
-            class="gift-envelope-btn"
-            id="gift-envelope-btn"
-            aria-label="Open your final gift mirror envelope"
-          >
+          <button type="button" class="gift-envelope-btn" id="gift-envelope-btn"
+            aria-label="Open your final gift mirror envelope">
             <div class="envelope-shell">
               <div class="envelope-letter-peek" aria-hidden="true">
                 <div class="envelope-letter-peek-lines"></div>
@@ -2082,7 +2087,8 @@
   </main>
 
   <!-- Gift Mirror Modal (Revealed from the Final Gift Envelope) -->
-  <div class="letter-modal" id="mirror-modal" role="dialog" aria-modal="true" aria-labelledby="mirror-modal-title" hidden>
+  <div class="letter-modal" id="mirror-modal" role="dialog" aria-modal="true" aria-labelledby="mirror-modal-title"
+    hidden>
     <div class="modal-paper modal-paper--mirror">
       <header class="modal-header">
         <span class="modal-numeral">Your Final Gift</span>
@@ -2126,9 +2132,9 @@
         </div>
 
         <p class="mirror-caption">
-          Every word on this page was only trying to describe the person looking back at you right now—my favorite view, my home, my sukoon.
+          Ab dekhlo khudko itna phir self doubt mat karna pls jaana kyunki this is and will always be my favorite view,
+          my home, my sukoon.
         </p>
-        <p class="mirror-privacy-note">Private live reflection &middot; never saved or recorded</p>
       </div>
 
       <footer class="modal-footer">
@@ -2762,7 +2768,7 @@
 
     /* ========================================================================
        9. SLOW ROMANTIC SCROLL ANIMATION FOR "UNSEAL YOUR BIRTHDAY LETTERS"
-       Glides gently from the cover down to the main letter (~1.95s).
+       Glides gently from the cover down to the main letter (~3.2s).
        ======================================================================== */
     (function initSlowHeroScroll() {
       const cta = document.querySelector(".hero-cta");
@@ -2771,8 +2777,16 @@
 
       let activeFrame = null;
 
-      function easeInOutQuart(t) {
-        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function jumpInstant(y) {
+        try {
+          window.scrollTo({ top: y, left: 0, behavior: "instant" });
+        } catch (_) {
+          window.scrollTo(0, y);
+        }
       }
 
       cta.addEventListener("click", (e) => {
@@ -2782,7 +2796,7 @@
         const targetTop = target.getBoundingClientRect().top + window.scrollY;
 
         if (prefersReduced) {
-          window.scrollTo(0, targetTop);
+          jumpInstant(targetTop);
           return;
         }
 
@@ -2790,18 +2804,14 @@
 
         const startY = window.scrollY;
         const distance = targetTop - startY;
-        const duration = 1950;
+        const duration = 3200;
         const startTime = performance.now();
-        const root = document.documentElement;
-        const prevBehavior = root.style.scrollBehavior;
-        root.style.scrollBehavior = "auto";
 
         function stopScroll() {
           if (activeFrame) {
             cancelAnimationFrame(activeFrame);
             activeFrame = null;
           }
-          root.style.scrollBehavior = prevBehavior;
           window.removeEventListener("wheel", stopScroll);
           window.removeEventListener("touchstart", stopScroll);
         }
@@ -2812,14 +2822,13 @@
         function step(now) {
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
-          const eased = easeInOutQuart(progress);
-          window.scrollTo(0, startY + distance * eased);
+          const eased = easeInOutSine(progress);
+          jumpInstant(startY + distance * eased);
 
           if (progress < 1) {
             activeFrame = requestAnimationFrame(step);
           } else {
             activeFrame = null;
-            root.style.scrollBehavior = prevBehavior;
             window.removeEventListener("wheel", stopScroll);
             window.removeEventListener("touchstart", stopScroll);
           }
