@@ -215,14 +215,12 @@
       width: 50.5%;
       background:
         radial-gradient(circle at 50% 45%, rgba(184, 107, 119, 0.14), transparent 65%),
-        repeating-linear-gradient(
-          90deg,
+        repeating-linear-gradient(90deg,
           #351018 0px,
           #4A1C24 26px,
-          #290A10 52px
-        );
+          #290A10 52px);
       box-shadow: inset 0 0 90px rgba(10, 2, 4, 0.68);
-      transition: transform 1.45s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: transform 2.8s cubic-bezier(0.65, 0, 0.35, 1);
       will-change: transform;
       z-index: 1;
     }
@@ -255,24 +253,24 @@
       align-items: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.45s ease, transform 0.55s var(--ease-editorial);
+      transition: opacity 0.7s ease, transform 0.8s var(--ease-editorial);
     }
 
     .curtain-loader.is-opening .curtain-center {
       opacity: 0;
-      transform: scale(0.94);
+      transform: scale(0.96);
     }
 
     .curtain-gif-frame {
-      width: clamp(136px, 34vw, 196px);
-      height: clamp(136px, 34vw, 196px);
-      border-radius: 50%;
+      width: clamp(190px, 48vw, 260px);
+      height: clamp(190px, 48vw, 260px);
+      border-radius: 6px;
       padding: 6px;
       border: 1.5px solid rgba(197, 160, 89, 0.72);
-      background: radial-gradient(circle, rgba(251, 247, 240, 0.12), rgba(32, 11, 16, 0.72));
+      background: #FFFFFF;
       box-shadow:
         0 0 42px rgba(197, 160, 89, 0.28),
-        inset 0 0 18px rgba(197, 160, 89, 0.18);
+        0 14px 36px rgba(10, 2, 4, 0.45);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -282,8 +280,8 @@
     .curtain-gif {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
+      object-fit: contain;
+      border-radius: 3px;
       display: block;
     }
 
@@ -364,6 +362,7 @@
       0% {
         transform: translate(0px, 0px) rotate(var(--lily-rot, 0deg)) scale(1);
       }
+
       100% {
         transform: translate(var(--lily-dx, -6px), var(--lily-dy, 6px)) rotate(calc(var(--lily-rot, 0deg) + var(--lily-drot, 1.8deg))) scale(1.02);
       }
@@ -2653,14 +2652,15 @@
 
 <body>
   <!-- Grand Velvet Curtain Loader with Buffering GIF -->
-  <div class="curtain-loader" id="curtain-loader" role="status" aria-live="polite" aria-label="Loading birthday surprise">
+  <div class="curtain-loader" id="curtain-loader" role="status" aria-live="polite"
+    aria-label="Loading birthday surprise">
     <div class="curtain-panel curtain-panel--left" aria-hidden="true"></div>
     <div class="curtain-panel curtain-panel--right" aria-hidden="true"></div>
     <div class="curtain-center">
       <div class="curtain-gif-frame">
         <img src="2bc3f65adfd59fbd89b0d307c794a4a3.gif" alt="Loading" class="curtain-gif" />
       </div>
-      <p class="curtain-caption">Unsealing your birthday letters, Supi…</p>
+      <p class="curtain-caption">Unsealing your birthday website, Supi…</p>
       <div class="curtain-progress-track" aria-hidden="true">
         <div class="curtain-progress-bar" id="curtain-progress-bar"></div>
       </div>
@@ -2841,13 +2841,19 @@
             <path d="M0 0 C-16 -22, -12 -60, 0 -80 C12 -60, 16 -22, 0 0 Z" class="lily-petal-main" />
             <path d="M0 0 C16 -12, 50 -8, 72 12 C48 22, 20 14, 0 0 Z" class="lily-petal-main" />
             <path d="M0 0 C-16 -12, -50 -8, -72 12 C-48 22, -20 14, 0 0 Z" class="lily-petal-main" />
-            <path d="M0 -4 L0 -62 M0 0 L48 6 M0 0 L-48 6 M0 0 L32 52 M0 0 L-32 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <path d="M0 -4 L0 -62 M0 0 L48 6 M0 0 L-48 6 M0 0 L32 52 M0 0 L-32 52" fill="none" class="lily-vein"
+              stroke-width="1.1" />
             <g class="lily-freckles">
-              <circle cx="0" cy="-15" r="1.1" /><circle cx="-5" cy="-21" r="1" /><circle cx="6" cy="-22" r="1" />
-              <circle cx="13" cy="4" r="1" /><circle cx="-13" cy="4" r="1" />
+              <circle cx="0" cy="-15" r="1.1" />
+              <circle cx="-5" cy="-21" r="1" />
+              <circle cx="6" cy="-22" r="1" />
+              <circle cx="13" cy="4" r="1" />
+              <circle cx="-13" cy="4" r="1" />
             </g>
             <g class="lily-stamens">
-              <path d="M0 0 Q-10 -22 -14 -36 M0 0 Q10 -22 14 -36 M0 0 Q20 -6 30 0 M0 0 Q-20 -6 -30 0 M0 0 Q10 16 16 28 M0 0 Q-10 16 -16 28" fill="none" stroke="#BDCA82" stroke-width="1.5" stroke-linecap="round" />
+              <path
+                d="M0 0 Q-10 -22 -14 -36 M0 0 Q10 -22 14 -36 M0 0 Q20 -6 30 0 M0 0 Q-20 -6 -30 0 M0 0 Q10 16 16 28 M0 0 Q-10 16 -16 28"
+                fill="none" stroke="#BDCA82" stroke-width="1.5" stroke-linecap="round" />
               <ellipse cx="-14" cy="-37" rx="4.2" ry="2" transform="rotate(-24 -14 -37)" fill="#A1512C" />
               <ellipse cx="14" cy="-37" rx="4.2" ry="2" transform="rotate(24 14 -37)" fill="#A1512C" />
               <ellipse cx="31" cy="0" rx="4.2" ry="2" transform="rotate(14 31 0)" fill="#A1512C" />
@@ -4327,16 +4333,16 @@
 
       // 10 segregated lily placements spread across the entire viewport with varied sizes
       const LILY_PLACEMENTS = [
-        { type: "spray",  top: "-3%",  right: "-3%",  width: "clamp(210px, 28vw, 360px)", rot: "-6deg",  opacity: "1",    dur: "13s", dx: "-7px", dy: "6px" },
-        { type: "spray",  top: "-2%",  left: "-3%",   width: "clamp(190px, 24vw, 310px)", rot: "162deg", opacity: "0.92", dur: "15s", dx: "7px",  dy: "5px" },
-        { type: "single", top: "6%",   left: "24%",   width: "clamp(105px, 13vw, 175px)", rot: "18deg",  opacity: "0.72", dur: "12s", dx: "-5px", dy: "7px" },
-        { type: "single", top: "24%",  right: "3%",   width: "clamp(135px, 17vw, 225px)", rot: "-42deg", opacity: "0.84", dur: "14s", dx: "-8px", dy: "-5px" },
-        { type: "single", top: "30%",  left: "2%",    width: "clamp(130px, 16vw, 210px)", rot: "38deg",  opacity: "0.82", dur: "16s", dx: "6px",  dy: "6px" },
-        { type: "single", top: "48%",  left: "16%",   width: "clamp(95px, 12vw, 155px)",  rot: "-22deg", opacity: "0.58", dur: "17s", dx: "5px",  dy: "-6px" },
-        { type: "single", top: "53%",  right: "14%",  width: "clamp(105px, 13vw, 170px)", rot: "28deg",  opacity: "0.62", dur: "15s", dx: "-6px", dy: "5px" },
-        { type: "spray",  top: "64%",  right: "-3%",  width: "clamp(175px, 22vw, 280px)", rot: "128deg", opacity: "0.88", dur: "14s", dx: "-6px", dy: "-7px" },
-        { type: "single", top: "72%",  left: "5%",    width: "clamp(120px, 15vw, 195px)", rot: "-68deg", opacity: "0.78", dur: "13s", dx: "7px",  dy: "-5px" },
-        { type: "spray",  bottom: "-3%", left: "-2%", width: "clamp(205px, 26vw, 340px)", rot: "-174deg", opacity: "0.96", dur: "16s", dx: "6px", dy: "-6px" }
+        { type: "spray", top: "-3%", right: "-3%", width: "clamp(210px, 28vw, 360px)", rot: "-6deg", opacity: "1", dur: "13s", dx: "-7px", dy: "6px" },
+        { type: "spray", top: "-2%", left: "-3%", width: "clamp(190px, 24vw, 310px)", rot: "162deg", opacity: "0.92", dur: "15s", dx: "7px", dy: "5px" },
+        { type: "single", top: "6%", left: "24%", width: "clamp(105px, 13vw, 175px)", rot: "18deg", opacity: "0.72", dur: "12s", dx: "-5px", dy: "7px" },
+        { type: "single", top: "24%", right: "3%", width: "clamp(135px, 17vw, 225px)", rot: "-42deg", opacity: "0.84", dur: "14s", dx: "-8px", dy: "-5px" },
+        { type: "single", top: "30%", left: "2%", width: "clamp(130px, 16vw, 210px)", rot: "38deg", opacity: "0.82", dur: "16s", dx: "6px", dy: "6px" },
+        { type: "single", top: "48%", left: "16%", width: "clamp(95px, 12vw, 155px)", rot: "-22deg", opacity: "0.58", dur: "17s", dx: "5px", dy: "-6px" },
+        { type: "single", top: "53%", right: "14%", width: "clamp(105px, 13vw, 170px)", rot: "28deg", opacity: "0.62", dur: "15s", dx: "-6px", dy: "5px" },
+        { type: "spray", top: "64%", right: "-3%", width: "clamp(175px, 22vw, 280px)", rot: "128deg", opacity: "0.88", dur: "14s", dx: "-6px", dy: "-7px" },
+        { type: "single", top: "72%", left: "5%", width: "clamp(120px, 15vw, 195px)", rot: "-68deg", opacity: "0.78", dur: "13s", dx: "7px", dy: "-5px" },
+        { type: "spray", bottom: "-3%", left: "-2%", width: "clamp(205px, 26vw, 340px)", rot: "-174deg", opacity: "0.96", dur: "16s", dx: "6px", dy: "-6px" }
       ];
 
       function populateLayer(layerEl) {
@@ -4390,12 +4396,12 @@
       if (progressBar) progressBar.style.width = `${progress}%`;
 
       const tick = setInterval(() => {
-        if (progress < 88) {
-          progress += Math.random() * 14 + 4;
-          if (progress > 88) progress = 88;
+        if (progress < 90) {
+          progress += Math.random() * 6 + 2;
+          if (progress > 90) progress = 90;
           if (progressBar) progressBar.style.width = `${progress.toFixed(0)}%`;
         }
-      }, 180);
+      }, 240);
 
       let opened = false;
       function openCurtains() {
@@ -4411,18 +4417,18 @@
           setTimeout(() => {
             loader.hidden = true;
             window.dispatchEvent(new CustomEvent("curtainOpened"));
-          }, 1450);
-        }, 320);
+          }, 2850);
+        }, 550);
       }
 
-      const minDisplayDone = new Promise((resolve) => setTimeout(resolve, 2100));
+      const minDisplayDone = new Promise((resolve) => setTimeout(resolve, 4600));
       const pageReady = new Promise((resolve) => {
         if (document.readyState === "complete") resolve();
         else window.addEventListener("load", resolve, { once: true });
       });
 
       Promise.all([minDisplayDone, pageReady]).then(openCurtains);
-      setTimeout(openCurtains, 4800);
+      setTimeout(openCurtains, 7000);
     })();
   </script>
 </body>
