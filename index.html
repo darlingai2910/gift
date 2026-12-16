@@ -3675,7 +3675,7 @@
     (function initWishFlight() {
       const WISH_DELIVERY = {
         WHATSAPP_NUMBER: "",
-        FORMSPREE_URL: "",
+        FORMSPREE_URL: "https://formspree.io/f/xqpblqek",
         CHARACTER_GIF_URL: ""
       };
 
@@ -3700,6 +3700,7 @@
         if (!WISH_DELIVERY.FORMSPREE_URL) return;
         fetch(WISH_DELIVERY.FORMSPREE_URL, {
           method: "POST",
+          keepalive: true,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ wish_2027: wishText, from: "Supi" })
         }).catch(() => { });
