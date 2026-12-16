@@ -190,13 +190,120 @@
       mix-blend-mode: soft-light;
     }
 
+    /* ==========================================================================
+       BOTANICAL LILY BACKDROP (Pink Lilies in Daylight, White Lilies in Candlelight)
+       ========================================================================== */
+    .lily-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .lily-layer {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.9s var(--ease-editorial);
+    }
+
+    .lily-layer--pink {
+      opacity: 0.34;
+    }
+
+    .lily-layer--white {
+      opacity: 0;
+    }
+
+    html[data-theme="candlelight"] .lily-layer--pink {
+      opacity: 0;
+    }
+
+    html[data-theme="candlelight"] .lily-layer--white {
+      opacity: 0.28;
+    }
+
+    .lily-cluster {
+      position: absolute;
+      height: auto;
+      will-change: transform;
+    }
+
+    .lily-cluster--tr {
+      top: clamp(-36px, -2vw, -12px);
+      right: clamp(-44px, -2vw, -12px);
+      width: clamp(220px, 34vw, 430px);
+      transform-origin: top right;
+      animation: lilySwayTR 13s ease-in-out infinite alternate;
+    }
+
+    .lily-cluster--bl {
+      bottom: clamp(-36px, -2vw, -12px);
+      left: clamp(-44px, -2vw, -12px);
+      width: clamp(230px, 36vw, 460px);
+      transform-origin: bottom left;
+      animation: lilySwayBL 15s ease-in-out infinite alternate;
+    }
+
+    .lily-layer--pink .lily-cluster {
+      filter: drop-shadow(0 12px 26px rgba(184, 107, 119, 0.16));
+    }
+
+    .lily-layer--white .lily-cluster {
+      filter: drop-shadow(0 0 28px rgba(255, 245, 224, 0.2));
+    }
+
+    .lily-layer--pink .lily-petal-main { fill: url(#pinkPetalMain); stroke: rgba(186, 74, 115, 0.28); stroke-width: 0.7; }
+    .lily-layer--pink .lily-petal-back { fill: url(#pinkPetalBack); stroke: rgba(186, 74, 115, 0.25); stroke-width: 0.7; }
+    .lily-layer--pink .lily-bud { fill: url(#pinkBudGrad); }
+    .lily-layer--pink .lily-vein { stroke: rgba(190, 62, 108, 0.32); }
+    .lily-layer--pink .lily-freckles { fill: rgba(176, 44, 92, 0.52); }
+
+    .lily-layer--white .lily-petal-main { fill: url(#whitePetalMain); stroke: rgba(255, 248, 232, 0.45); stroke-width: 0.7; }
+    .lily-layer--white .lily-petal-back { fill: url(#whitePetalBack); stroke: rgba(220, 210, 196, 0.38); stroke-width: 0.7; }
+    .lily-layer--white .lily-bud { fill: url(#whiteBudGrad); }
+    .lily-layer--white .lily-vein { stroke: rgba(176, 194, 122, 0.42); }
+    .lily-layer--white .lily-freckles { fill: rgba(180, 196, 124, 0.35); }
+
+    @keyframes lilySwayTR {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(-8px, 6px) rotate(-1.8deg) scale(1.02); }
+    }
+
+    @keyframes lilySwayBL {
+      0% { transform: scale(-1, -1) translate(0, 0) rotate(0deg); }
+      100% { transform: scale(-1.02, -1.02) translate(-6px, 8px) rotate(1.6deg); }
+    }
+
+    @media (max-width: 600px) {
+      .lily-layer--pink {
+        opacity: 0.24;
+      }
+
+      html[data-theme="candlelight"] .lily-layer--white {
+        opacity: 0.2;
+      }
+
+      .lily-cluster--tr {
+        width: 210px;
+        top: -28px;
+        right: -38px;
+      }
+
+      .lily-cluster--bl {
+        width: 220px;
+        bottom: -28px;
+        left: -38px;
+      }
+    }
+
     #dust-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
     /* Soft vignette framing */
@@ -2400,7 +2507,8 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-glow,
       .hero-scroll-stem,
-      .gift-envelope-halo {
+      .gift-envelope-halo,
+      .lily-cluster {
         animation: none !important;
       }
 
@@ -2413,8 +2521,164 @@
 </head>
 
 <body>
-  <!-- Atmospheric Lighting & Pure SVG Paper-Grain Texture (Zero Images) -->
+  <!-- Atmospheric Lighting, Theme-Reactive Lilies & Pure SVG Paper-Grain Texture -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <div class="lily-backdrop" aria-hidden="true">
+    <!-- Shared Botanical Lily Spray Definitions -->
+    <svg width="0" height="0" style="position:absolute" focusable="false">
+      <defs>
+        <!-- Pink Lily Gradients (Daylight / Parchment Mode) -->
+        <radialGradient id="pinkPetalMain" cx="28%" cy="72%" r="82%">
+          <stop offset="0%" stop-color="#FFF2F5" />
+          <stop offset="32%" stop-color="#F7AEC7" />
+          <stop offset="76%" stop-color="#E4779F" />
+          <stop offset="100%" stop-color="#C9527D" />
+        </radialGradient>
+        <radialGradient id="pinkPetalBack" cx="35%" cy="75%" r="80%">
+          <stop offset="0%" stop-color="#FCE4EC" />
+          <stop offset="45%" stop-color="#EE93B4" />
+          <stop offset="100%" stop-color="#BA4A73" />
+        </radialGradient>
+        <linearGradient id="pinkBudGrad" x1="0%" y1="100%" x2="80%" y2="0%">
+          <stop offset="0%" stop-color="#9CB67A" />
+          <stop offset="55%" stop-color="#E7B3C5" />
+          <stop offset="100%" stop-color="#D96E96" />
+        </linearGradient>
+
+        <!-- White Lily Gradients (Dark Candlelight Mode) -->
+        <radialGradient id="whitePetalMain" cx="28%" cy="72%" r="82%">
+          <stop offset="0%" stop-color="#ECF0C8" />
+          <stop offset="28%" stop-color="#FFFDF9" />
+          <stop offset="78%" stop-color="#F5EFE6" />
+          <stop offset="100%" stop-color="#DCD2C4" />
+        </radialGradient>
+        <radialGradient id="whitePetalBack" cx="35%" cy="75%" r="80%">
+          <stop offset="0%" stop-color="#E6E9BE" />
+          <stop offset="42%" stop-color="#F8F3EC" />
+          <stop offset="100%" stop-color="#CFC3B4" />
+        </radialGradient>
+        <linearGradient id="whiteBudGrad" x1="0%" y1="100%" x2="80%" y2="0%">
+          <stop offset="0%" stop-color="#8FA66B" />
+          <stop offset="58%" stop-color="#DDE2BC" />
+          <stop offset="100%" stop-color="#FAF6EE" />
+        </linearGradient>
+
+        <!-- Foliage Leaf Gradients -->
+        <linearGradient id="lilyLeafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3E5734" />
+          <stop offset="55%" stop-color="#5B7849" />
+          <stop offset="100%" stop-color="#87A16D" />
+        </linearGradient>
+        <linearGradient id="lilyLeafDark" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2D4225" />
+          <stop offset="100%" stop-color="#607B4E" />
+        </linearGradient>
+
+        <!-- Reusable Botanical Lily Cluster Geometry -->
+        <g id="lily-spray-geometry">
+          <!-- Graceful foliage leaves -->
+          <path d="M165 245 C120 218, 70 215, 22 232 C68 238, 118 248, 165 245 Z" fill="url(#lilyLeafDark)" />
+          <path d="M210 212 C180 262, 175 305, 192 342 C202 302, 212 258, 210 212 Z" fill="url(#lilyLeafGrad)" />
+          <path d="M275 180 C328 192, 376 178, 412 142 C368 158, 320 165, 275 180 Z" fill="url(#lilyLeafDark)" />
+          <path d="M288 138 C328 96, 355 54, 368 12 C338 52, 308 92, 288 138 Z" fill="url(#lilyLeafGrad)" />
+          <path d="M242 208 C275 256, 278 298, 266 332 C256 292, 246 252, 242 208 Z" fill="url(#lilyLeafDark)" />
+          <path d="M142 232 C102 252, 64 282, 38 318 C78 296, 116 266, 142 232 Z" fill="url(#lilyLeafGrad)" />
+
+          <!-- Stems -->
+          <path d="M352 46 Q290 128 175 232" fill="none" stroke="#5D7748" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M266 150 Q222 182 146 205" fill="none" stroke="#6E8956" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Closed lily buds -->
+          <g transform="translate(324, 58) rotate(-18)">
+            <path d="M0 44 C-11 26, -10 8, 0 -18 C10 8, 11 26, 0 44 Z" class="lily-bud" />
+            <path d="M0 44 C-2 22, -1 4, 0 -18" fill="none" stroke="rgba(120, 140, 80, 0.45)" stroke-width="1.2" />
+          </g>
+          <g transform="translate(106, 206) rotate(-78)">
+            <path d="M0 46 C-10 26, -9 6, 0 -18 C9 6, 10 26, 0 46 Z" class="lily-bud" />
+            <path d="M0 46 C-1 22, -1 4, 0 -18" fill="none" stroke="rgba(120, 140, 80, 0.45)" stroke-width="1.2" />
+          </g>
+          <g transform="translate(332, 222) rotate(98)">
+            <path d="M0 54 C-13 30, -11 8, 0 -22 C11 8, 13 30, 0 54 Z" class="lily-bud" />
+            <path d="M0 54 C-2 26, -1 6, 0 -22" fill="none" stroke="rgba(120, 140, 80, 0.45)" stroke-width="1.2" />
+          </g>
+
+          <!-- Upper secondary lily bloom -->
+          <g transform="translate(278, 132) rotate(-14) scale(0.84)">
+            <path d="M0 0 C-26 -24, -22 -64, 0 -86 C22 -64, 26 -24, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C22 -24, 62 -20, 84 4 C56 20, 24 18, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C-24 -18, -62 -16, -82 8 C-56 22, -24 18, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C18 16, 46 42, 48 74 C22 64, 4 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-18 16, -46 42, -48 74 C-22 64, -4 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-12 -32, -8 -60, 0 -76 C8 -60, 12 -32, 0 0 Z" class="lily-petal-main" />
+            <!-- Delicate petal veins & speckles -->
+            <path d="M0 -4 L0 -62 M0 0 L48 4 M0 0 L-48 4 M0 0 L30 52 M0 0 L-30 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <!-- Stamens & anthers -->
+            <g class="lily-stamens">
+              <path d="M0 0 Q-10 -24 -16 -36 M0 0 Q10 -24 16 -36 M0 0 Q20 -6 30 -2 M0 0 Q-20 -6 -30 -2 M0 0 Q6 18 12 30" fill="none" stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
+              <ellipse cx="-16" cy="-37" rx="4.2" ry="2" transform="rotate(-25 -16 -37)" fill="#9E502B" />
+              <ellipse cx="16" cy="-37" rx="4.2" ry="2" transform="rotate(25 16 -37)" fill="#9E502B" />
+              <ellipse cx="31" cy="-2" rx="4.2" ry="2" transform="rotate(15 31 -2)" fill="#9E502B" />
+              <ellipse cx="-31" cy="-2" rx="4.2" ry="2" transform="rotate(-15 -31 -2)" fill="#9E502B" />
+              <ellipse cx="12" cy="31" rx="4.2" ry="2" transform="rotate(55 12 31)" fill="#9E502B" />
+            </g>
+          </g>
+
+          <!-- Side-left lily bloom -->
+          <g transform="translate(154, 212) rotate(-32) scale(0.88)">
+            <path d="M0 0 C-24 -22, -20 -62, 0 -84 C20 -62, 24 -22, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C-24 -18, -62 -14, -80 10 C-54 24, -24 18, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-16 18, -44 46, -42 78 C-18 66, -2 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C22 -18, 56 -12, 74 12 C50 26, 22 18, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C18 18, 42 46, 38 76 C16 64, 2 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 -4 L0 -60 M0 0 L-46 6 M0 0 L-26 52 M0 0 L24 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <g class="lily-stamens">
+              <path d="M0 0 Q-12 -22 -18 -34 M0 0 Q10 -22 14 -34 M0 0 Q-22 -4 -30 2 M0 0 Q-6 20 -10 32" fill="none" stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
+              <ellipse cx="-18" cy="-35" rx="4" ry="2" transform="rotate(-25 -18 -35)" fill="#9E502B" />
+              <ellipse cx="14" cy="-35" rx="4" ry="2" transform="rotate(20 14 -35)" fill="#9E502B" />
+              <ellipse cx="-31" cy="2" rx="4" ry="2" transform="rotate(-15 -31 2)" fill="#9E502B" />
+              <ellipse cx="-10" cy="33" rx="4" ry="2" transform="rotate(75 -10 33)" fill="#9E502B" />
+            </g>
+          </g>
+
+          <!-- Hero foreground lily bloom -->
+          <g transform="translate(226, 206) rotate(12) scale(1.06)">
+            <path d="M0 0 C-28 -26, -24 -68, 0 -92 C24 -68, 28 -26, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C26 -24, 68 -20, 90 6 C60 24, 26 20, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C-26 -24, -68 -20, -90 6 C-60 24, -26 20, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C20 16, 52 46, 54 82 C24 72, 4 42, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-20 16, -52 46, -54 82 C-24 72, -4 42, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-18 -24, -14 -64, 0 -86 C14 -64, 18 -24, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C18 -14, 54 -10, 78 12 C52 24, 22 16, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-18 -14, -54 -10, -78 12 C-52 24, -22 16, 0 0 Z" class="lily-petal-main" />
+            <!-- Soft center veins & freckles -->
+            <path d="M0 -4 L0 -68 M0 0 L52 6 M0 0 L-52 6 M0 0 L34 56 M0 0 L-34 56" fill="none" class="lily-vein" stroke-width="1.2" />
+            <g class="lily-freckles">
+              <circle cx="0" cy="-16" r="1.2" /><circle cx="-5" cy="-22" r="1" /><circle cx="6" cy="-24" r="1.1" />
+              <circle cx="14" cy="4" r="1.1" /><circle cx="-14" cy="4" r="1.1" /><circle cx="10" cy="16" r="1" /><circle cx="-10" cy="16" r="1" />
+            </g>
+            <!-- Delicate stamens -->
+            <g class="lily-stamens">
+              <path d="M0 0 Q-10 -24 -15 -40 M0 0 Q10 -24 15 -40 M0 0 Q22 -6 34 0 M0 0 Q-22 -6 -34 0 M0 0 Q12 18 18 32 M0 0 Q-12 18 -18 32" fill="none" stroke="#BDCA82" stroke-width="1.6" stroke-linecap="round" />
+              <ellipse cx="-15" cy="-41" rx="4.6" ry="2.2" transform="rotate(-24 -15 -41)" fill="#A1512C" />
+              <ellipse cx="15" cy="-41" rx="4.6" ry="2.2" transform="rotate(24 15 -41)" fill="#A1512C" />
+              <ellipse cx="35" cy="0" rx="4.6" ry="2.2" transform="rotate(14 35 0)" fill="#A1512C" />
+              <ellipse cx="-35" cy="0" rx="4.6" ry="2.2" transform="rotate(-14 -35 0)" fill="#A1512C" />
+              <ellipse cx="18" cy="33" rx="4.6" ry="2.2" transform="rotate(48 18 33)" fill="#A1512C" />
+              <ellipse cx="-18" cy="33" rx="4.6" ry="2.2" transform="rotate(-48 -18 33)" fill="#A1512C" />
+            </g>
+          </g>
+        </g>
+      </defs>
+    </svg>
+
+    <!-- Pink Lilies Layer (Active in Daylight / Parchment Mode) -->
+    <div class="lily-layer lily-layer--pink" id="lily-layer-pink"></div>
+
+    <!-- White Lilies Layer (Active in Dark Candlelight Mode) -->
+    <div class="lily-layer lily-layer--white" id="lily-layer-white"></div>
+  </div>
+
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
   <div class="page-vignette" aria-hidden="true"></div>
 
@@ -3861,6 +4125,35 @@
         }, 2050);
 
       });
+    })();
+
+    /* ========================================================================
+       11. THEME-REACTIVE LILY BACKDROP (Pink in Daylight, White in Candlelight)
+       Clones #lily-spray-geometry into real DOM SVG nodes so CSS theme colors
+       apply directly in every browser without <use> shadow-DOM limits.
+       ======================================================================== */
+    (function initLilyBackdrop() {
+      const geo = document.getElementById("lily-spray-geometry");
+      const pinkLayer = document.getElementById("lily-layer-pink");
+      const whiteLayer = document.getElementById("lily-layer-white");
+      if (!geo || !pinkLayer || !whiteLayer) return;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      function populateLayer(layerEl) {
+        ["lily-cluster--tr", "lily-cluster--bl"].forEach((posClass) => {
+          const svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("class", `lily-cluster ${posClass}`);
+          svg.setAttribute("viewBox", "0 0 430 350");
+          Array.from(geo.children).forEach((node) => {
+            svg.appendChild(node.cloneNode(true));
+          });
+          layerEl.appendChild(svg);
+        });
+      }
+
+      populateLayer(pinkLayer);
+      populateLayer(whiteLayer);
     })();
   </script>
 </body>
