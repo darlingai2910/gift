@@ -191,7 +191,129 @@
     }
 
     /* ==========================================================================
-       BOTANICAL LILY BACKDROP (Pink Lilies in Daylight, White Lilies in Candlelight)
+       GRAND VELVET CURTAIN PRELOADER + BUFFERING GIF
+       ========================================================================== */
+    .curtain-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    .curtain-loader[hidden] {
+      display: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(184, 107, 119, 0.14), transparent 65%),
+        repeating-linear-gradient(
+          90deg,
+          #351018 0px,
+          #4A1C24 26px,
+          #290A10 52px
+        );
+      box-shadow: inset 0 0 90px rgba(10, 2, 4, 0.68);
+      transition: transform 1.45s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    .curtain-panel--left {
+      left: 0;
+      border-right: 1.5px solid rgba(197, 160, 89, 0.55);
+      transform: translateX(0);
+    }
+
+    .curtain-panel--right {
+      right: 0;
+      border-left: 1.5px solid rgba(197, 160, 89, 0.55);
+      transform: translateX(0);
+    }
+
+    .curtain-loader.is-opening .curtain-panel--left {
+      transform: translateX(-103%);
+    }
+
+    .curtain-loader.is-opening .curtain-panel--right {
+      transform: translateX(103%);
+    }
+
+    .curtain-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, transform 0.55s var(--ease-editorial);
+    }
+
+    .curtain-loader.is-opening .curtain-center {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    .curtain-gif-frame {
+      width: clamp(136px, 34vw, 196px);
+      height: clamp(136px, 34vw, 196px);
+      border-radius: 50%;
+      padding: 6px;
+      border: 1.5px solid rgba(197, 160, 89, 0.72);
+      background: radial-gradient(circle, rgba(251, 247, 240, 0.12), rgba(32, 11, 16, 0.72));
+      box-shadow:
+        0 0 42px rgba(197, 160, 89, 0.28),
+        inset 0 0 18px rgba(197, 160, 89, 0.18);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .curtain-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .curtain-caption {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.8vw, 1.48rem);
+      color: #FBF7F0;
+      letter-spacing: 0.03em;
+    }
+
+    .curtain-progress-track {
+      margin-top: 14px;
+      width: 168px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(197, 160, 89, 0.22);
+      overflow: hidden;
+    }
+
+    .curtain-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #C5A059, #F6DFAD);
+      transition: width 0.25s ease-out;
+    }
+
+    /* ==========================================================================
+       BOTANICAL LILY BACKDROP (10 Scattered Lilies: Pink in Daylight, White in Candlelight)
        ========================================================================== */
     .lily-backdrop {
       position: fixed;
@@ -208,7 +330,7 @@
     }
 
     .lily-layer--pink {
-      opacity: 0.34;
+      opacity: 0.32;
     }
 
     .lily-layer--white {
@@ -220,80 +342,88 @@
     }
 
     html[data-theme="candlelight"] .lily-layer--white {
-      opacity: 0.28;
+      opacity: 0.26;
     }
 
     .lily-cluster {
       position: absolute;
       height: auto;
       will-change: transform;
-    }
-
-    .lily-cluster--tr {
-      top: clamp(-36px, -2vw, -12px);
-      right: clamp(-44px, -2vw, -12px);
-      width: clamp(220px, 34vw, 430px);
-      transform-origin: top right;
-      animation: lilySwayTR 13s ease-in-out infinite alternate;
-    }
-
-    .lily-cluster--bl {
-      bottom: clamp(-36px, -2vw, -12px);
-      left: clamp(-44px, -2vw, -12px);
-      width: clamp(230px, 36vw, 460px);
-      transform-origin: bottom left;
-      animation: lilySwayBL 15s ease-in-out infinite alternate;
+      animation: lilyDrift 14s ease-in-out infinite alternate;
     }
 
     .lily-layer--pink .lily-cluster {
-      filter: drop-shadow(0 12px 26px rgba(184, 107, 119, 0.16));
+      filter: drop-shadow(0 10px 22px rgba(184, 107, 119, 0.15));
     }
 
     .lily-layer--white .lily-cluster {
-      filter: drop-shadow(0 0 28px rgba(255, 245, 224, 0.2));
+      filter: drop-shadow(0 0 24px rgba(255, 245, 224, 0.18));
     }
 
-    .lily-layer--pink .lily-petal-main { fill: url(#pinkPetalMain); stroke: rgba(186, 74, 115, 0.28); stroke-width: 0.7; }
-    .lily-layer--pink .lily-petal-back { fill: url(#pinkPetalBack); stroke: rgba(186, 74, 115, 0.25); stroke-width: 0.7; }
-    .lily-layer--pink .lily-bud { fill: url(#pinkBudGrad); }
-    .lily-layer--pink .lily-vein { stroke: rgba(190, 62, 108, 0.32); }
-    .lily-layer--pink .lily-freckles { fill: rgba(176, 44, 92, 0.52); }
-
-    .lily-layer--white .lily-petal-main { fill: url(#whitePetalMain); stroke: rgba(255, 248, 232, 0.45); stroke-width: 0.7; }
-    .lily-layer--white .lily-petal-back { fill: url(#whitePetalBack); stroke: rgba(220, 210, 196, 0.38); stroke-width: 0.7; }
-    .lily-layer--white .lily-bud { fill: url(#whiteBudGrad); }
-    .lily-layer--white .lily-vein { stroke: rgba(176, 194, 122, 0.42); }
-    .lily-layer--white .lily-freckles { fill: rgba(180, 196, 124, 0.35); }
-
-    @keyframes lilySwayTR {
-      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      100% { transform: translate(-8px, 6px) rotate(-1.8deg) scale(1.02); }
+    @keyframes lilyDrift {
+      0% {
+        transform: translate(0px, 0px) rotate(var(--lily-rot, 0deg)) scale(1);
+      }
+      100% {
+        transform: translate(var(--lily-dx, -6px), var(--lily-dy, 6px)) rotate(calc(var(--lily-rot, 0deg) + var(--lily-drot, 1.8deg))) scale(1.02);
+      }
     }
 
-    @keyframes lilySwayBL {
-      0% { transform: scale(-1, -1) translate(0, 0) rotate(0deg); }
-      100% { transform: scale(-1.02, -1.02) translate(-6px, 8px) rotate(1.6deg); }
+    .lily-layer--pink .lily-petal-main {
+      fill: url(#pinkPetalMain);
+      stroke: rgba(186, 74, 115, 0.28);
+      stroke-width: 0.7;
+    }
+
+    .lily-layer--pink .lily-petal-back {
+      fill: url(#pinkPetalBack);
+      stroke: rgba(186, 74, 115, 0.25);
+      stroke-width: 0.7;
+    }
+
+    .lily-layer--pink .lily-bud {
+      fill: url(#pinkBudGrad);
+    }
+
+    .lily-layer--pink .lily-vein {
+      stroke: rgba(190, 62, 108, 0.32);
+    }
+
+    .lily-layer--pink .lily-freckles {
+      fill: rgba(176, 44, 92, 0.52);
+    }
+
+    .lily-layer--white .lily-petal-main {
+      fill: url(#whitePetalMain);
+      stroke: rgba(255, 248, 232, 0.45);
+      stroke-width: 0.7;
+    }
+
+    .lily-layer--white .lily-petal-back {
+      fill: url(#whitePetalBack);
+      stroke: rgba(220, 210, 196, 0.38);
+      stroke-width: 0.7;
+    }
+
+    .lily-layer--white .lily-bud {
+      fill: url(#whiteBudGrad);
+    }
+
+    .lily-layer--white .lily-vein {
+      stroke: rgba(176, 194, 122, 0.42);
+    }
+
+    .lily-layer--white .lily-freckles {
+      fill: rgba(180, 196, 124, 0.35);
     }
 
     @media (max-width: 600px) {
       .lily-layer--pink {
-        opacity: 0.24;
+        opacity: 0.22;
       }
 
       html[data-theme="candlelight"] .lily-layer--white {
-        opacity: 0.2;
-      }
-
-      .lily-cluster--tr {
-        width: 210px;
-        top: -28px;
-        right: -38px;
-      }
-
-      .lily-cluster--bl {
-        width: 220px;
-        bottom: -28px;
-        left: -38px;
+        opacity: 0.19;
       }
     }
 
@@ -2505,6 +2635,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .hero-glow,
       .hero-scroll-stem,
       .gift-envelope-halo,
@@ -2521,6 +2652,21 @@
 </head>
 
 <body>
+  <!-- Grand Velvet Curtain Loader with Buffering GIF -->
+  <div class="curtain-loader" id="curtain-loader" role="status" aria-live="polite" aria-label="Loading birthday surprise">
+    <div class="curtain-panel curtain-panel--left" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-panel--right" aria-hidden="true"></div>
+    <div class="curtain-center">
+      <div class="curtain-gif-frame">
+        <img src="2bc3f65adfd59fbd89b0d307c794a4a3.gif" alt="Loading" class="curtain-gif" />
+      </div>
+      <p class="curtain-caption">Unsealing your birthday letters, Supi…</p>
+      <div class="curtain-progress-track" aria-hidden="true">
+        <div class="curtain-progress-bar" id="curtain-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Atmospheric Lighting, Theme-Reactive Lilies & Pure SVG Paper-Grain Texture -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
 
@@ -2612,10 +2758,12 @@
             <path d="M0 0 C-18 16, -46 42, -48 74 C-22 64, -4 38, 0 0 Z" class="lily-petal-main" />
             <path d="M0 0 C-12 -32, -8 -60, 0 -76 C8 -60, 12 -32, 0 0 Z" class="lily-petal-main" />
             <!-- Delicate petal veins & speckles -->
-            <path d="M0 -4 L0 -62 M0 0 L48 4 M0 0 L-48 4 M0 0 L30 52 M0 0 L-30 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <path d="M0 -4 L0 -62 M0 0 L48 4 M0 0 L-48 4 M0 0 L30 52 M0 0 L-30 52" fill="none" class="lily-vein"
+              stroke-width="1.1" />
             <!-- Stamens & anthers -->
             <g class="lily-stamens">
-              <path d="M0 0 Q-10 -24 -16 -36 M0 0 Q10 -24 16 -36 M0 0 Q20 -6 30 -2 M0 0 Q-20 -6 -30 -2 M0 0 Q6 18 12 30" fill="none" stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M0 0 Q-10 -24 -16 -36 M0 0 Q10 -24 16 -36 M0 0 Q20 -6 30 -2 M0 0 Q-20 -6 -30 -2 M0 0 Q6 18 12 30"
+                fill="none" stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
               <ellipse cx="-16" cy="-37" rx="4.2" ry="2" transform="rotate(-25 -16 -37)" fill="#9E502B" />
               <ellipse cx="16" cy="-37" rx="4.2" ry="2" transform="rotate(25 16 -37)" fill="#9E502B" />
               <ellipse cx="31" cy="-2" rx="4.2" ry="2" transform="rotate(15 31 -2)" fill="#9E502B" />
@@ -2631,9 +2779,11 @@
             <path d="M0 0 C-16 18, -44 46, -42 78 C-18 66, -2 38, 0 0 Z" class="lily-petal-main" />
             <path d="M0 0 C22 -18, 56 -12, 74 12 C50 26, 22 18, 0 0 Z" class="lily-petal-back" />
             <path d="M0 0 C18 18, 42 46, 38 76 C16 64, 2 38, 0 0 Z" class="lily-petal-main" />
-            <path d="M0 -4 L0 -60 M0 0 L-46 6 M0 0 L-26 52 M0 0 L24 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <path d="M0 -4 L0 -60 M0 0 L-46 6 M0 0 L-26 52 M0 0 L24 52" fill="none" class="lily-vein"
+              stroke-width="1.1" />
             <g class="lily-stamens">
-              <path d="M0 0 Q-12 -22 -18 -34 M0 0 Q10 -22 14 -34 M0 0 Q-22 -4 -30 2 M0 0 Q-6 20 -10 32" fill="none" stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M0 0 Q-12 -22 -18 -34 M0 0 Q10 -22 14 -34 M0 0 Q-22 -4 -30 2 M0 0 Q-6 20 -10 32" fill="none"
+                stroke="#B7C47E" stroke-width="1.5" stroke-linecap="round" />
               <ellipse cx="-18" cy="-35" rx="4" ry="2" transform="rotate(-25 -18 -35)" fill="#9E502B" />
               <ellipse cx="14" cy="-35" rx="4" ry="2" transform="rotate(20 14 -35)" fill="#9E502B" />
               <ellipse cx="-31" cy="2" rx="4" ry="2" transform="rotate(-15 -31 2)" fill="#9E502B" />
@@ -2652,20 +2802,58 @@
             <path d="M0 0 C18 -14, 54 -10, 78 12 C52 24, 22 16, 0 0 Z" class="lily-petal-main" />
             <path d="M0 0 C-18 -14, -54 -10, -78 12 C-52 24, -22 16, 0 0 Z" class="lily-petal-main" />
             <!-- Soft center veins & freckles -->
-            <path d="M0 -4 L0 -68 M0 0 L52 6 M0 0 L-52 6 M0 0 L34 56 M0 0 L-34 56" fill="none" class="lily-vein" stroke-width="1.2" />
+            <path d="M0 -4 L0 -68 M0 0 L52 6 M0 0 L-52 6 M0 0 L34 56 M0 0 L-34 56" fill="none" class="lily-vein"
+              stroke-width="1.2" />
             <g class="lily-freckles">
-              <circle cx="0" cy="-16" r="1.2" /><circle cx="-5" cy="-22" r="1" /><circle cx="6" cy="-24" r="1.1" />
-              <circle cx="14" cy="4" r="1.1" /><circle cx="-14" cy="4" r="1.1" /><circle cx="10" cy="16" r="1" /><circle cx="-10" cy="16" r="1" />
+              <circle cx="0" cy="-16" r="1.2" />
+              <circle cx="-5" cy="-22" r="1" />
+              <circle cx="6" cy="-24" r="1.1" />
+              <circle cx="14" cy="4" r="1.1" />
+              <circle cx="-14" cy="4" r="1.1" />
+              <circle cx="10" cy="16" r="1" />
+              <circle cx="-10" cy="16" r="1" />
             </g>
             <!-- Delicate stamens -->
             <g class="lily-stamens">
-              <path d="M0 0 Q-10 -24 -15 -40 M0 0 Q10 -24 15 -40 M0 0 Q22 -6 34 0 M0 0 Q-22 -6 -34 0 M0 0 Q12 18 18 32 M0 0 Q-12 18 -18 32" fill="none" stroke="#BDCA82" stroke-width="1.6" stroke-linecap="round" />
+              <path
+                d="M0 0 Q-10 -24 -15 -40 M0 0 Q10 -24 15 -40 M0 0 Q22 -6 34 0 M0 0 Q-22 -6 -34 0 M0 0 Q12 18 18 32 M0 0 Q-12 18 -18 32"
+                fill="none" stroke="#BDCA82" stroke-width="1.6" stroke-linecap="round" />
               <ellipse cx="-15" cy="-41" rx="4.6" ry="2.2" transform="rotate(-24 -15 -41)" fill="#A1512C" />
               <ellipse cx="15" cy="-41" rx="4.6" ry="2.2" transform="rotate(24 15 -41)" fill="#A1512C" />
               <ellipse cx="35" cy="0" rx="4.6" ry="2.2" transform="rotate(14 35 0)" fill="#A1512C" />
               <ellipse cx="-35" cy="0" rx="4.6" ry="2.2" transform="rotate(-14 -35 0)" fill="#A1512C" />
               <ellipse cx="18" cy="33" rx="4.6" ry="2.2" transform="rotate(48 18 33)" fill="#A1512C" />
               <ellipse cx="-18" cy="33" rx="4.6" ry="2.2" transform="rotate(-48 -18 33)" fill="#A1512C" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Single Lily Bloom Geometry for Scattered Accents -->
+        <g id="lily-single-geometry">
+          <path d="M120 118 C82 95, 42 96, 14 114 C46 118, 82 124, 120 118 Z" fill="url(#lilyLeafDark)" />
+          <path d="M134 118 C166 84, 188 52, 200 18 C178 48, 152 80, 134 118 Z" fill="url(#lilyLeafGrad)" />
+          <g transform="translate(120, 118)">
+            <path d="M0 0 C-26 -24, -22 -64, 0 -86 C22 -64, 26 -24, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C24 -22, 64 -18, 84 6 C56 22, 24 18, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C-24 -22, -64 -18, -84 6 C-56 22, -24 18, 0 0 Z" class="lily-petal-back" />
+            <path d="M0 0 C18 14, 48 44, 50 76 C22 66, 4 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-18 14, -48 44, -50 76 C-22 66, -4 38, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-16 -22, -12 -60, 0 -80 C12 -60, 16 -22, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C16 -12, 50 -8, 72 12 C48 22, 20 14, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 0 C-16 -12, -50 -8, -72 12 C-48 22, -20 14, 0 0 Z" class="lily-petal-main" />
+            <path d="M0 -4 L0 -62 M0 0 L48 6 M0 0 L-48 6 M0 0 L32 52 M0 0 L-32 52" fill="none" class="lily-vein" stroke-width="1.1" />
+            <g class="lily-freckles">
+              <circle cx="0" cy="-15" r="1.1" /><circle cx="-5" cy="-21" r="1" /><circle cx="6" cy="-22" r="1" />
+              <circle cx="13" cy="4" r="1" /><circle cx="-13" cy="4" r="1" />
+            </g>
+            <g class="lily-stamens">
+              <path d="M0 0 Q-10 -22 -14 -36 M0 0 Q10 -22 14 -36 M0 0 Q20 -6 30 0 M0 0 Q-20 -6 -30 0 M0 0 Q10 16 16 28 M0 0 Q-10 16 -16 28" fill="none" stroke="#BDCA82" stroke-width="1.5" stroke-linecap="round" />
+              <ellipse cx="-14" cy="-37" rx="4.2" ry="2" transform="rotate(-24 -14 -37)" fill="#A1512C" />
+              <ellipse cx="14" cy="-37" rx="4.2" ry="2" transform="rotate(24 14 -37)" fill="#A1512C" />
+              <ellipse cx="31" cy="0" rx="4.2" ry="2" transform="rotate(14 31 0)" fill="#A1512C" />
+              <ellipse cx="-31" cy="0" rx="4.2" ry="2" transform="rotate(-14 -31 0)" fill="#A1512C" />
+              <ellipse cx="16" cy="29" rx="4.2" ry="2" transform="rotate(48 16 29)" fill="#A1512C" />
+              <ellipse cx="-16" cy="29" rx="4.2" ry="2" transform="rotate(-48 -16 29)" fill="#A1512C" />
             </g>
           </g>
         </g>
@@ -2966,8 +3154,8 @@
           </div>
 
           <div class="wish-character-box" id="wish-character-box" aria-hidden="true">
-            <video id="wish-character-video" class="wish-character-video" src="bria-rmbg3-video.webm" autoplay loop muted
-              playsinline preload="auto"></video>
+            <video id="wish-character-video" class="wish-character-video" src="bria-rmbg3-video.webm" autoplay loop
+              muted playsinline preload="auto"></video>
           </div>
 
           <!-- Flying Envelope -->
@@ -3186,27 +3374,27 @@
     const KEEPSAKE_NOTES = [
       {
         title: "The Sound of Your Laugh",
-        text: "There is a certain note in your laugh—especially right before you try to stop laughing—that can turn my whole day around in half a second. <span class='editable-placeholder'>[Add a moment that always makes her laugh]</span>.",
+        text: "Do u know mera dil itna turant react karta hai ki when i listen your laughter so thn my heart also starts laughing in the same tune that you dont even notice but that i do and haan whenever you try to control your laugh i just love that part when you get all the control in ur face trying to stop that laugh in a very cute way and i just want to hug you tight and say you that i love you so much baccha!",
         botanical: "rose"
       },
       {
-        title: "Your Quiet Kindness",
-        text: "I notice how gently you treat the people around you, even when nobody is keeping score. Your warmth isn’t loud or performative; it’s just who you are.",
+        title: "Your Quiet Patience",
+        text: "Your patience for me like the way of thinking us together and wishing it to that extend that it will come true one day and u r the only my emotional support person as u were always waiting for me at the end of the day to listen me",
         botanical: "olive"
       },
       {
         title: "The Way Your Eyes Light Up",
-        text: "Whenever you talk about <span class='editable-placeholder'>[something she loves talking about]</span>, you get this unmistakable spark in your voice that I could listen to for hours.",
+        text: "The way u blush and the sparkle i see in ur eyes when u saw any oppurtunity to stay with me anywhere i feel that u r the only person living in this world who is the happiest creature right that moment. ",
         botanical: "lavender"
       },
       {
         title: "Tiny Details I Keep",
-        text: "I notice the small things—<span class='editable-placeholder'>[a tiny detail like how she tucks her hair, texts when excited, or orders coffee]</span>. Knowing those little rhythms feels like knowing a secret poem.",
+        text: "I notice the small things Jaise—<span class='editable-placeholder'>Jaanpuch ke mujhe sabke samne tease karna, kabhi mere aankhon me doobke, kabhi hot dresses pehnke, kabhi baalon ussi style me rakhke </span>. jisse mai zyada pyaar me pad jaata hun",
         botanical: "chamomile"
       },
       {
-        title: "How Safe It Feels to Be Myself",
-        text: "With you, there is no performance and no armor. You make silence feel comfortable and honesty feel easy.",
+        title: "My Everything Listening Partner",
+        text: "Yaar!! bhai tumhare andar itna saara chiz tumne mera chupake sabkuch sunke dhyan se yaad rakha h isliye actually U r the real secret keeper and greatest actor ever seen in this world baby.",
         botanical: "fern"
       },
       {
@@ -3215,9 +3403,9 @@
         botanical: "crescent"
       },
       {
-        title: "Simply Being You",
-        text: "Even without a special occasion, your presence makes ordinary mornings, late-night talks, and everything in between feel worth remembering.",
-        botanical: "wildflower"
+        title: "Always Baat karke sort karne wali person",
+        text: "Pata h when i heard this line from u that <span class='editable-placeholder'>JO bhi hoga hum dono milke ek saath baat karke sort karlenge </span> bas there u steal my heart.",
+        botanical: "lily"
       }
     ];
 
@@ -3229,7 +3417,8 @@
       chamomile: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M32 54 C31 44, 32 34, 32 25"/><circle cx="32" cy="20" r="3.5"/><path d="M32 16 C30 9, 34 9, 32 16"/><path d="M32 24 C30 31, 34 31, 32 24"/><path d="M28 20 C21 18, 21 22, 28 20"/><path d="M36 20 C43 18, 43 22, 36 20"/><path d="M29 17 C24 12, 27 10, 29 17"/><path d="M35 17 C40 12, 37 10, 35 17"/><path d="M29 23 C24 28, 27 30, 29 23"/><path d="M35 23 C40 28, 37 30, 35 23"/><path d="M32 44 C26 42, 23 38, 21 34"/></svg>`,
       fern: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M24 54 C26 38, 32 24, 40 12"/><path d="M26 44 C20 43, 18 39, 22 37"/><path d="M28 36 C22 35, 20 31, 24 29"/><path d="M31 28 C25 27, 24 23, 28 21"/><path d="M27 42 C34 42, 37 38, 34 35"/><path d="M30 34 C37 34, 40 30, 37 27"/><path d="M34 26 C40 26, 43 22, 40 19"/><path d="M40 12 C42 10, 44 12, 41 14"/></svg>`,
       crescent: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M36 14 C25 16, 20 28, 26 38 C31 46, 42 48, 48 42 C39 44, 31 38, 30 29 C29 22, 32 17, 36 14Z"/><path d="M44 16 L44 24 M40 20 L48 20"/><circle cx="20" cy="20" r="1.4"/><circle cx="48" cy="31" r="1.2"/></svg>`,
-      wildflower: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M32 54 C32 42, 31 32, 32 22"/><path d="M32 22 C26 16, 28 10, 32 12 C36 10, 38 16, 32 22Z"/><path d="M32 22 C24 22, 20 16, 25 14"/><path d="M32 22 C40 22, 44 16, 39 14"/><path d="M32 40 C24 38, 22 32, 26 30 C29 31, 31 35, 32 40Z"/><path d="M32 36 C40 34, 42 28, 38 26 C35 27, 33 31, 32 36Z"/></svg>`
+      wildflower: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M32 54 C32 42, 31 32, 32 22"/><path d="M32 22 C26 16, 28 10, 32 12 C36 10, 38 16, 32 22Z"/><path d="M32 22 C24 22, 20 16, 25 14"/><path d="M32 22 C40 22, 44 16, 39 14"/><path d="M32 40 C24 38, 22 32, 26 30 C29 31, 31 35, 32 40Z"/><path d="M32 36 C40 34, 42 28, 38 26 C35 27, 33 31, 32 36Z"/></svg>`,
+      lily: `<svg class="botanical-svg" viewBox="0 0 64 64"><path d="M32 56 C32 45, 32 36, 32 28"/><path d="M32 28 C26 18, 28 10, 32 7 C36 10, 38 18, 32 28Z"/><path d="M32 28 C21 24, 15 16, 15 11 C21 12, 28 19, 32 28Z"/><path d="M32 28 C43 24, 49 16, 49 11 C43 12, 36 19, 32 28Z"/><path d="M32 28 C22 30, 14 37, 15 43 C22 41, 28 35, 32 28Z"/><path d="M32 28 C42 30, 50 37, 49 43 C42 41, 36 35, 32 28Z"/><path d="M32 28 L25 16 M32 28 L39 16 M32 28 L32 14"/><circle cx="25" cy="15.5" r="1.1"/><circle cx="39" cy="15.5" r="1.1"/><circle cx="32" cy="13.5" r="1.1"/></svg>`
     };
 
     /* ========================================================================
@@ -3625,14 +3814,10 @@
         }
       }
 
-      // Ask for camera permission right at the start of the website
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          requestCameraAccess();
-        }, { once: true });
-      } else {
+      // Ask for camera permission right after the opening curtain sweeps aside
+      window.addEventListener("curtainOpened", () => {
         requestCameraAccess();
-      }
+      }, { once: true });
 
       function openMirrorModal() {
         mirrorModal.hidden = false;
@@ -4128,24 +4313,55 @@
     })();
 
     /* ========================================================================
-       11. THEME-REACTIVE LILY BACKDROP (Pink in Daylight, White in Candlelight)
-       Clones #lily-spray-geometry into real DOM SVG nodes so CSS theme colors
-       apply directly in every browser without <use> shadow-DOM limits.
+       11. THEME-REACTIVE SCATTERED LILY BACKDROP (10 Lilies Across Background)
+       Pink Lilies in Daylight, White Lilies in Dark Candlelight.
        ======================================================================== */
     (function initLilyBackdrop() {
-      const geo = document.getElementById("lily-spray-geometry");
+      const sprayGeo = document.getElementById("lily-spray-geometry");
+      const singleGeo = document.getElementById("lily-single-geometry");
       const pinkLayer = document.getElementById("lily-layer-pink");
       const whiteLayer = document.getElementById("lily-layer-white");
-      if (!geo || !pinkLayer || !whiteLayer) return;
+      if (!sprayGeo || !singleGeo || !pinkLayer || !whiteLayer) return;
 
       const svgNS = "http://www.w3.org/2000/svg";
 
+      // 10 segregated lily placements spread across the entire viewport with varied sizes
+      const LILY_PLACEMENTS = [
+        { type: "spray",  top: "-3%",  right: "-3%",  width: "clamp(210px, 28vw, 360px)", rot: "-6deg",  opacity: "1",    dur: "13s", dx: "-7px", dy: "6px" },
+        { type: "spray",  top: "-2%",  left: "-3%",   width: "clamp(190px, 24vw, 310px)", rot: "162deg", opacity: "0.92", dur: "15s", dx: "7px",  dy: "5px" },
+        { type: "single", top: "6%",   left: "24%",   width: "clamp(105px, 13vw, 175px)", rot: "18deg",  opacity: "0.72", dur: "12s", dx: "-5px", dy: "7px" },
+        { type: "single", top: "24%",  right: "3%",   width: "clamp(135px, 17vw, 225px)", rot: "-42deg", opacity: "0.84", dur: "14s", dx: "-8px", dy: "-5px" },
+        { type: "single", top: "30%",  left: "2%",    width: "clamp(130px, 16vw, 210px)", rot: "38deg",  opacity: "0.82", dur: "16s", dx: "6px",  dy: "6px" },
+        { type: "single", top: "48%",  left: "16%",   width: "clamp(95px, 12vw, 155px)",  rot: "-22deg", opacity: "0.58", dur: "17s", dx: "5px",  dy: "-6px" },
+        { type: "single", top: "53%",  right: "14%",  width: "clamp(105px, 13vw, 170px)", rot: "28deg",  opacity: "0.62", dur: "15s", dx: "-6px", dy: "5px" },
+        { type: "spray",  top: "64%",  right: "-3%",  width: "clamp(175px, 22vw, 280px)", rot: "128deg", opacity: "0.88", dur: "14s", dx: "-6px", dy: "-7px" },
+        { type: "single", top: "72%",  left: "5%",    width: "clamp(120px, 15vw, 195px)", rot: "-68deg", opacity: "0.78", dur: "13s", dx: "7px",  dy: "-5px" },
+        { type: "spray",  bottom: "-3%", left: "-2%", width: "clamp(205px, 26vw, 340px)", rot: "-174deg", opacity: "0.96", dur: "16s", dx: "6px", dy: "-6px" }
+      ];
+
       function populateLayer(layerEl) {
-        ["lily-cluster--tr", "lily-cluster--bl"].forEach((posClass) => {
+        LILY_PLACEMENTS.forEach((cfg, idx) => {
+          const isSingle = cfg.type === "single";
+          const source = isSingle ? singleGeo : sprayGeo;
           const svg = document.createElementNS(svgNS, "svg");
-          svg.setAttribute("class", `lily-cluster ${posClass}`);
-          svg.setAttribute("viewBox", "0 0 430 350");
-          Array.from(geo.children).forEach((node) => {
+
+          svg.setAttribute("class", "lily-cluster");
+          svg.setAttribute("viewBox", isSingle ? "0 0 240 230" : "0 0 430 350");
+          svg.style.width = cfg.width;
+          svg.style.opacity = cfg.opacity;
+          if (cfg.top) svg.style.top = cfg.top;
+          if (cfg.bottom) svg.style.bottom = cfg.bottom;
+          if (cfg.left) svg.style.left = cfg.left;
+          if (cfg.right) svg.style.right = cfg.right;
+
+          svg.style.setProperty("--lily-rot", cfg.rot);
+          svg.style.setProperty("--lily-dx", cfg.dx);
+          svg.style.setProperty("--lily-dy", cfg.dy);
+          svg.style.setProperty("--lily-drot", idx % 2 === 0 ? "1.8deg" : "-1.8deg");
+          svg.style.animationDuration = cfg.dur;
+          svg.style.animationDelay = `${-(idx * 1.3).toFixed(1)}s`;
+
+          Array.from(source.children).forEach((node) => {
             svg.appendChild(node.cloneNode(true));
           });
           layerEl.appendChild(svg);
@@ -4154,6 +4370,59 @@
 
       populateLayer(pinkLayer);
       populateLayer(whiteLayer);
+    })();
+
+    /* ========================================================================
+       12. GRAND VELVET CURTAIN PRELOADER + BUFFERING GIF
+       Displays buffering GIF until page/fonts are ready, then sweeps curtains aside.
+       ======================================================================== */
+    (function initCurtainLoader() {
+      const loader = document.getElementById("curtain-loader");
+      const progressBar = document.getElementById("curtain-progress-bar");
+      if (!loader) {
+        window.dispatchEvent(new CustomEvent("curtainOpened"));
+        return;
+      }
+
+      document.body.style.overflow = "hidden";
+
+      let progress = 12;
+      if (progressBar) progressBar.style.width = `${progress}%`;
+
+      const tick = setInterval(() => {
+        if (progress < 88) {
+          progress += Math.random() * 14 + 4;
+          if (progress > 88) progress = 88;
+          if (progressBar) progressBar.style.width = `${progress.toFixed(0)}%`;
+        }
+      }, 180);
+
+      let opened = false;
+      function openCurtains() {
+        if (opened) return;
+        opened = true;
+        clearInterval(tick);
+        if (progressBar) progressBar.style.width = "100%";
+
+        setTimeout(() => {
+          loader.classList.add("is-opening");
+          document.body.style.overflow = "";
+
+          setTimeout(() => {
+            loader.hidden = true;
+            window.dispatchEvent(new CustomEvent("curtainOpened"));
+          }, 1450);
+        }, 320);
+      }
+
+      const minDisplayDone = new Promise((resolve) => setTimeout(resolve, 2100));
+      const pageReady = new Promise((resolve) => {
+        if (document.readyState === "complete") resolve();
+        else window.addEventListener("load", resolve, { once: true });
+      });
+
+      Promise.all([minDisplayDone, pageReady]).then(openCurtains);
+      setTimeout(openCurtains, 4800);
     })();
   </script>
 </body>
