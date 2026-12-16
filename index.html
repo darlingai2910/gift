@@ -2328,16 +2328,16 @@
       }
     }
 
-    /* Confirmation Card after envelope disappears into the light */
+    /* Confirmation Card with video.webm after envelope disappears into the light */
     .wish-sent-card {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       background: var(--bg-paper);
       border: 1px solid var(--border-gold);
-      border-radius: 3px;
-      padding: clamp(24px, 4.5vw, 34px) clamp(20px, 4.5vw, 30px);
+      border-radius: 4px;
+      padding: clamp(18px, 4vw, 26px);
       box-shadow: var(--shadow-paper), var(--shadow-glow-gold);
       animation: heroFadeUp 0.85s var(--ease-editorial) forwards;
     }
@@ -2346,52 +2346,30 @@
       display: none;
     }
 
-    .wish-sent-kicker {
-      font-family: var(--font-ui);
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-gold);
+    .wish-granted-frame {
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: #1B090D;
+    }
+
+    .wish-granted-video {
       display: block;
-      margin-bottom: 10px;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
     }
 
-    .wish-sent-title {
+    .wish-granted-caption {
+      margin-top: 16px;
       font-family: var(--font-display);
       font-style: italic;
-      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 500;
+      font-size: clamp(1.22rem, 2.8vw, 1.5rem);
+      line-height: 1.45;
       color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .wish-sent-quote {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 18px;
-      word-break: break-word;
-    }
-
-    .wish-sent-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .wish-reset-btn {
-      margin-top: 14px;
-      font-family: var(--font-ui);
-      font-size: 0.64rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     .closing-signature {
@@ -2848,22 +2826,12 @@
             </div>
           </div>
 
-          <!-- Sealed Wish Confirmation & Send Response Card -->
+          <!-- Video & Granted Caption Revealed After Envelope Flies Into Light -->
           <div class="wish-sent-card" id="wish-sent-card" hidden>
-            <span class="wish-sent-kicker">Wish Carried Into the Light &#10022;</span>
-            <h3 class="wish-sent-title">Your 2027 Wish Is Sealed</h3>
-            <p class="wish-sent-quote" id="wish-sent-quote"></p>
-            <div class="wish-sent-actions">
-              <button type="button" class="btn-gold-outline" id="send-whatsapp-btn">
-                Send to Ommi &#128140;
-              </button>
-              <button type="button" class="btn-gold-outline" id="copy-wish-btn">
-                Copy Wish
-              </button>
+            <div class="wish-granted-frame">
+              <video id="wish-granted-video" class="wish-granted-video" src="video.webm" loop playsinline preload="auto"></video>
             </div>
-            <button type="button" class="wish-reset-btn" id="wish-reset-btn">
-              Change or add another wish
-            </button>
+            <p class="wish-granted-caption">Okay!! my baacha your wish will be granted</p>
           </div>
         </div>
 
@@ -3800,10 +3768,7 @@
       const flightEnv = document.getElementById("wish-flight-envelope");
       const noteSlip = document.getElementById("env-note-slip");
       const sentCard = document.getElementById("wish-sent-card");
-      const sentQuote = document.getElementById("wish-sent-quote");
-      const whatsappBtn = document.getElementById("send-whatsapp-btn");
-      const copyBtn = document.getElementById("copy-wish-btn");
-      const resetBtn = document.getElementById("wish-reset-btn");
+      const grantedVideo = document.getElementById("wish-granted-video");
 
       if (!stage || !composer || !wishInput || !makeWishBtn) return;
 
@@ -3811,7 +3776,6 @@
         charBox.innerHTML = `<img class="wish-character-gif" src="${WISH_DELIVERY.CHARACTER_GIF_URL}" alt="" />`;
       }
 
-      let currentWish = "";
       let isAnimating = false;
 
       function sendSilentlyIfConfigured(wishText) {
@@ -3824,10 +3788,21 @@
       }
 
       function showSentState(wishText) {
-        currentWish = wishText;
-        sentQuote.textContent = `“${wishText}”`;
         composer.classList.add("is-hidden");
         sentCard.hidden = false;
+
+        if (grantedVideo) {
+          grantedVideo.currentTime = 0;
+          grantedVideo.muted = false;
+          const p = grantedVideo.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              grantedVideo.muted = true;
+              grantedVideo.play().catch(() => { });
+            });
+          }
+        }
+
         try {
           localStorage.setItem("supi_2027_wish", wishText);
         } catch (_) { }
@@ -3849,7 +3824,6 @@
         errorMsg.textContent = "";
         wishInput.classList.remove("is-error");
         isAnimating = true;
-        currentWish = text;
         noteSlip.textContent = text;
 
         sendSilentlyIfConfigured(text);
@@ -3870,7 +3844,7 @@
           flightEnv.classList.add("is-flying");
         }, 950);
 
-        // Step 3: After envelope vanishes into the light, show confirmation & send options
+        // Step 3: After envelope vanishes into the light, show video.webm & granted line
         setTimeout(() => {
           stage.classList.remove("is-rays-on", "is-character-active", "is-animating");
           flightEnv.classList.remove("is-packing-show", "is-sealed", "is-flying");
@@ -3878,33 +3852,6 @@
           showSentState(text);
           isAnimating = false;
         }, 4650);
-      });
-
-      whatsappBtn.addEventListener("click", () => {
-        const message = encodeURIComponent(`My One Wish for 2027 ❤️:\n\n"${currentWish}"`);
-        const num = WISH_DELIVERY.WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
-        const url = num ? `https://wa.me/${num}?text=${message}` : `https://wa.me/?text=${message}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
-
-      copyBtn.addEventListener("click", async () => {
-        const payload = `My 2027 Wish ❤️: "${currentWish}"`;
-        try {
-          await navigator.clipboard.writeText(payload);
-          copyBtn.textContent = "Copied ✓";
-          setTimeout(() => {
-            copyBtn.textContent = "Copy Wish";
-          }, 2200);
-        } catch (_) {
-          copyBtn.textContent = "Copied";
-        }
-      });
-
-      resetBtn.addEventListener("click", () => {
-        sentCard.hidden = true;
-        composer.classList.remove("is-hidden", "is-packing");
-        wishInput.value = currentWish;
-        wishInput.focus();
       });
     })();
   </script>
