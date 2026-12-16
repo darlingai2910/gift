@@ -1878,10 +1878,11 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 6px;
+      transition: min-height 0.85s var(--ease-editorial);
     }
 
     .wish-stage.is-animating {
-      min-height: 420px;
+      min-height: 440px;
     }
 
     /* Volumetric golden light glow rays beaming from above */
@@ -1890,7 +1891,7 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.9s var(--ease-editorial);
+      transition: opacity 1.25s var(--ease-editorial);
       z-index: 1;
     }
 
@@ -2077,14 +2078,14 @@
     /* Animated Character Video (plays while envelope flies into the light) */
     .wish-character-box {
       position: absolute;
-      bottom: 14px;
-      left: clamp(8px, 5%, 34px);
-      width: clamp(100px, 22vw, 136px);
+      bottom: 8px;
+      left: clamp(6px, 4%, 26px);
+      width: clamp(120px, 28vw, 170px);
       z-index: 4;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(18px) scale(0.88);
-      transition: opacity 0.5s var(--ease-editorial), transform 0.6s var(--ease-editorial);
+      transform: translateY(16px) scale(0.92);
+      transition: opacity 0.8s var(--ease-editorial), transform 0.85s var(--ease-editorial);
     }
 
     .wish-stage.is-character-active .wish-character-box {
@@ -2104,15 +2105,15 @@
     /* Packing & Swinging Flying Envelope */
     .wish-flight-envelope {
       position: absolute;
-      bottom: 62px;
+      bottom: 52px;
       left: 50%;
-      width: 152px;
-      height: 102px;
-      margin-left: -76px;
+      width: 158px;
+      height: 106px;
+      margin-left: -79px;
       z-index: 5;
       pointer-events: none;
       opacity: 0;
-      transform: scale(0.6);
+      transform: scale(0.72);
       perspective: 800px;
     }
 
@@ -2141,13 +2142,13 @@
       font-size: 0.72rem;
       color: var(--text-primary);
       overflow: hidden;
-      transform: translateY(-28px);
-      transition: transform 0.55s var(--ease-editorial);
+      transform: translateY(-34px);
+      transition: transform 0.75s var(--ease-editorial);
       z-index: 1;
     }
 
-    .wish-flight-envelope.is-sealed .env-note-slip {
-      transform: translateY(8px);
+    .wish-flight-envelope.is-packed .env-note-slip {
+      transform: translateY(10px);
     }
 
     .wish-flight-envelope .env-pocket {
@@ -2169,8 +2170,8 @@
       background: var(--bg-envelope-flap);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transform: rotateX(160deg);
-      transition: transform 0.55s var(--ease-editorial) 0.25s;
+      transform: rotateX(165deg);
+      transition: transform 0.75s var(--ease-editorial);
     }
 
     .wish-flight-envelope.is-sealed .env-flap {
@@ -2181,7 +2182,7 @@
       position: absolute;
       left: 50%;
       top: 52%;
-      transform: translate(-50%, -50%) scale(0.4);
+      transform: translate(-50%, -50%) scale(0.35);
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -2194,7 +2195,7 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.35s ease 0.55s, transform 0.4s var(--ease-editorial) 0.55s;
+      transition: opacity 0.45s ease 0.35s, transform 0.55s var(--ease-editorial) 0.35s;
     }
 
     .wish-flight-envelope.is-sealed .env-seal {
@@ -2205,67 +2206,75 @@
     .wish-flight-envelope.is-packing-show {
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.45s ease, transform 0.55s var(--ease-editorial);
+      transition: opacity 0.6s ease, transform 0.7s var(--ease-editorial);
     }
 
     .wish-flight-envelope.is-flying {
-      animation: wishEnvelopeFly 3.6s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+      animation: wishEnvelopeFly 5.5s cubic-bezier(0.37, 0.04, 0.25, 1) forwards;
     }
 
     @keyframes wishEnvelopeFly {
       0% {
         opacity: 1;
-        transform: translate(0px, 0px) rotate(-4deg) scale(1);
-        filter: drop-shadow(0 12px 24px rgba(197, 160, 89, 0.3));
+        transform: translate(0px, 0px) rotate(-3deg) scale(1);
+        filter: drop-shadow(0 12px 24px rgba(197, 160, 89, 0.35));
       }
 
       18% {
         opacity: 1;
-        transform: translate(-42px, -62px) rotate(-15deg) scale(0.96);
+        transform: translate(-34px, -62px) rotate(-11deg) scale(0.96);
       }
 
-      36% {
+      38% {
         opacity: 1;
-        transform: translate(46px, -128px) rotate(14deg) scale(0.88);
+        transform: translate(38px, -132px) rotate(10deg) scale(0.88);
       }
 
-      54% {
+      58% {
         opacity: 1;
-        transform: translate(-34px, -195px) rotate(-12deg) scale(0.76);
+        transform: translate(-28px, -205px) rotate(-9deg) scale(0.75);
         filter: drop-shadow(0 0 26px rgba(255, 224, 130, 0.72));
       }
 
-      72% {
-        opacity: 0.96;
-        transform: translate(26px, -260px) rotate(10deg) scale(0.56);
+      76% {
+        opacity: 0.94;
+        transform: translate(20px, -270px) rotate(7deg) scale(0.54);
         filter: drop-shadow(0 0 34px rgba(255, 236, 170, 0.95));
       }
 
-      88% {
-        opacity: 0.7;
-        transform: translate(-6px, -315px) rotate(-4deg) scale(0.28);
+      90% {
+        opacity: 0.58;
+        transform: translate(-4px, -322px) rotate(-3deg) scale(0.28);
         filter: brightness(1.45) drop-shadow(0 0 42px rgba(255, 245, 200, 1));
       }
 
       100% {
         opacity: 0;
-        transform: translate(0px, -355px) rotate(0deg) scale(0.06);
+        transform: translate(0px, -356px) rotate(0deg) scale(0.06);
         filter: brightness(1.8) drop-shadow(0 0 50px rgba(255, 250, 220, 1));
       }
     }
 
-    /* Confirmation Card with video.webm after envelope disappears into the light */
+    /* Compact Confirmation Card with full uncropped video.webm */
     .wish-sent-card {
       position: relative;
       z-index: 3;
-      width: 100%;
-      max-width: 520px;
+      width: fit-content;
+      max-width: min(310px, 84vw);
+      margin: 0 auto;
       background: var(--bg-paper);
       border: 1px solid var(--border-gold);
       border-radius: 4px;
-      padding: clamp(18px, 4vw, 26px);
+      padding: 14px 16px 18px;
       box-shadow: var(--shadow-paper), var(--shadow-glow-gold);
-      animation: heroFadeUp 0.85s var(--ease-editorial) forwards;
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.95s var(--ease-editorial), transform 0.95s var(--ease-editorial);
+    }
+
+    .wish-sent-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .wish-sent-card[hidden] {
@@ -2273,7 +2282,8 @@
     }
 
     .wish-granted-frame {
-      width: 100%;
+      width: min(210px, 60vw);
+      margin: 0 auto;
       border-radius: 3px;
       overflow: hidden;
       border: 1px solid var(--border-hairline);
@@ -2284,16 +2294,15 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: none;
       object-fit: contain;
     }
 
     .wish-granted-caption {
-      margin-top: 16px;
+      margin-top: 14px;
       font-family: var(--font-display);
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(1.22rem, 2.8vw, 1.5rem);
+      font-size: clamp(1.08rem, 2.4vw, 1.26rem);
       line-height: 1.45;
       color: var(--text-primary);
     }
@@ -2684,15 +2693,8 @@
           </div>
 
           <div class="wish-character-box" id="wish-character-box" aria-hidden="true">
-            <video
-              id="wish-character-video"
-              class="wish-character-video"
-              src="bria-rmbg3-video.webm"
-              loop
-              muted
-              playsinline
-              preload="auto"
-            ></video>
+            <video id="wish-character-video" class="wish-character-video" src="bria-rmbg3-video.webm" loop muted
+              playsinline preload="auto"></video>
           </div>
 
           <!-- Flying Envelope -->
@@ -2724,7 +2726,8 @@
           <!-- Video & Granted Caption Revealed After Envelope Flies Into Light -->
           <div class="wish-sent-card" id="wish-sent-card" hidden>
             <div class="wish-granted-frame">
-              <video id="wish-granted-video" class="wish-granted-video" src="video.webm" loop muted playsinline preload="auto"></video>
+              <video id="wish-granted-video" class="wish-granted-video" src="video.webm" loop muted playsinline
+                preload="auto"></video>
             </div>
             <p class="wish-granted-caption">Okay!! my baacha your wish will be granted</p>
           </div>
@@ -2833,7 +2836,7 @@
        ======================================================================== */
 
     // CUSTOMIZE: Your name for the envelope modal sign-offs
-    const YOUR_NAME_SIGNOFF = 'Always yours, <span class="editable-placeholder">[Your Name]</span>';
+    const YOUR_NAME_SIGNOFF = 'Always yours, <span class="editable-placeholder">OMMI</span>';
 
     // CUSTOMIZE: The 5 "Open When..." Sealed Envelopes
     const ENVELOPE_LETTERS = [
@@ -3682,6 +3685,9 @@
       function showSentState(wishText) {
         composer.classList.add("is-hidden");
         sentCard.hidden = false;
+        requestAnimationFrame(() => {
+          sentCard.classList.add("is-revealed");
+        });
 
         if (grantedVideo) {
           grantedVideo.currentTime = 0;
@@ -3714,7 +3720,7 @@
 
         sendSilentlyIfConfigured(text);
 
-        // Step 1: Turn on light glow rays & play bria-rmbg3-video.webm, pack text into envelope
+        // Step 1: Turn on light glow rays & play bria-rmbg3-video.webm; show envelope with note sticking out
         stage.classList.add("is-animating", "is-rays-on", "is-character-active");
         if (charVideo) {
           charVideo.currentTime = 0;
@@ -3722,28 +3728,37 @@
           charVideo.play().catch(() => { });
         }
         composer.classList.add("is-packing");
-        flightEnv.classList.remove("is-sealed", "is-flying", "is-packing-show");
+        flightEnv.classList.remove("is-packed", "is-sealed", "is-flying", "is-packing-show");
         void flightEnv.offsetWidth;
         flightEnv.classList.add("is-packing-show");
 
+        // Step 2: Hide collapsed composer & slide the written letter inside the envelope
+        setTimeout(() => {
+          if (isAnimating) composer.classList.add("is-hidden");
+        }, 620);
+        setTimeout(() => {
+          flightEnv.classList.add("is-packed");
+        }, 500);
+
+        // Step 3: Fold the envelope flap shut and press the wax seal
         setTimeout(() => {
           flightEnv.classList.add("is-sealed");
-        }, 120);
+        }, 1250);
 
-        // Step 2: Launch swinging flight into the golden light ray
+        // Step 4: Slowly glide & swing upward into the golden light rays (~5.5s)
         setTimeout(() => {
           flightEnv.classList.add("is-flying");
-        }, 950);
+        }, 2050);
 
-        // Step 3: After envelope vanishes into the light, show full muted video.webm & granted line
+        // Step 5: Smoothly crossfade rays & character into the compact video.webm card
         setTimeout(() => {
           stage.classList.remove("is-rays-on", "is-character-active", "is-animating");
           if (charVideo) charVideo.pause();
-          flightEnv.classList.remove("is-packing-show", "is-sealed", "is-flying");
+          flightEnv.classList.remove("is-packing-show", "is-packed", "is-sealed", "is-flying");
           composer.classList.remove("is-packing");
           showSentState(text);
           isAnimating = false;
-        }, 4650);
+        }, 7600);
       });
     })();
   </script>
