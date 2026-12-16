@@ -2269,7 +2269,9 @@
 
     /* Compact Confirmation Card with full uncropped video.webm */
     .wish-sent-card {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       z-index: 3;
       width: fit-content;
       max-width: min(310px, 84vw);
@@ -2280,17 +2282,18 @@
       padding: 14px 16px 18px;
       box-shadow: var(--shadow-paper), var(--shadow-glow-gold);
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.95);
       transition: opacity 0.95s var(--ease-editorial), transform 0.95s var(--ease-editorial);
     }
 
     .wish-sent-card.is-revealed {
+      position: relative;
+      left: auto;
+      top: auto;
       opacity: 1;
+      pointer-events: auto;
       transform: translateY(0) scale(1);
-    }
-
-    .wish-sent-card[hidden] {
-      display: none;
     }
 
     .wish-granted-frame {
@@ -2699,7 +2702,7 @@
           </div>
 
           <div class="wish-character-box" id="wish-character-box" aria-hidden="true">
-            <video id="wish-character-video" class="wish-character-video" src="bria-rmbg3-video.webm" loop muted
+            <video id="wish-character-video" class="wish-character-video" src="bria-rmbg3-video.webm" autoplay loop muted
               playsinline preload="auto"></video>
           </div>
 
@@ -2731,9 +2734,9 @@
           </div>
 
           <!-- Video & Granted Caption Revealed After Envelope Flies Into Light -->
-          <div class="wish-sent-card" id="wish-sent-card" hidden>
+          <div class="wish-sent-card" id="wish-sent-card">
             <div class="wish-granted-frame">
-              <video id="wish-granted-video" class="wish-granted-video" src="video.webm" loop muted playsinline
+              <video id="wish-granted-video" class="wish-granted-video" src="video.webm" autoplay loop muted playsinline
                 preload="auto"></video>
             </div>
             <p class="wish-granted-caption">Okay!! my baacha your wish will be granted</p>
@@ -2989,6 +2992,7 @@
 
         wrapper.innerHTML = `
           <button
+          
             type="button"
             class="envelope-btn"
             aria-label="Open ${letter.label}: ${letter.title}"
@@ -3701,17 +3705,38 @@
         }).catch(() => { });
       }
 
+      function ensurePlay(videoEl, restart) {
+        if (!videoEl) return;
+        videoEl.muted = true;
+        if (restart && videoEl.readyState >= 2 && videoEl.currentTime > 0.15) {
+          try { videoEl.currentTime = 0; } catch (_) { }
+        }
+        const p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => { });
+        }
+      }
+
+      [charVideo, grantedVideo].forEach((vid) => {
+        if (!vid) return;
+        vid.muted = true;
+        vid.addEventListener("ended", () => {
+          try { vid.currentTime = 0; } catch (_) { }
+          vid.play().catch(() => { });
+        });
+      });
+
       function showSentState(wishText) {
         composer.classList.add("is-hidden");
-        sentCard.hidden = false;
-        requestAnimationFrame(() => {
-          sentCard.classList.add("is-revealed");
-        });
+        sentCard.classList.add("is-revealed");
 
         if (grantedVideo) {
-          grantedVideo.currentTime = 0;
-          grantedVideo.muted = true;
-          grantedVideo.play().catch(() => { });
+          ensurePlay(grantedVideo, true);
+          grantedVideo.addEventListener("canplay", () => {
+            if (sentCard.classList.contains("is-revealed") && grantedVideo.paused) {
+              ensurePlay(grantedVideo, false);
+            }
+          }, { once: true });
         }
 
         try {
@@ -3781,12 +3806,24 @@
         flightEnv.style.transform = "";
         flightEnv.style.filter = "";
 
-        // Step 1: Turn on light glow rays & play bria-rmbg3-video.webm; show envelope with note sticking out
+        // Step 1: Turn on light glow rays & play bria-rmbg3-video.webm; unlock grantedVideo on click gesture
         stage.classList.add("is-animating", "is-rays-on", "is-character-active");
         if (charVideo) {
-          charVideo.currentTime = 0;
-          charVideo.muted = true;
-          charVideo.play().catch(() => { });
+          ensurePlay(charVideo, true);
+        }
+        if (grantedVideo) {
+          grantedVideo.muted = true;
+          const prime = grantedVideo.play();
+          if (prime && typeof prime.then === "function") {
+            prime.then(() => {
+              if (!sentCard.classList.contains("is-revealed")) {
+                grantedVideo.pause();
+                if (grantedVideo.readyState >= 2) {
+                  try { grantedVideo.currentTime = 0; } catch (_) { }
+                }
+              }
+            }).catch(() => { });
+          }
         }
         composer.classList.add("is-packing");
         flightEnv.classList.remove("is-packed", "is-sealed", "is-flying", "is-packing-show");
