@@ -1858,6 +1858,11 @@
       color: var(--text-primary);
     }
 
+    .closing-wish--after {
+      margin: -10px auto 38px;
+      font-size: clamp(1.22rem, 2.6vw, 1.55rem);
+    }
+
     /* ========================================================================
        2027 WISH BOX, LIGHT RAYS, CHARACTER & SWINGING FLYING ENVELOPE
        ======================================================================== */
@@ -1901,13 +1906,11 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 249, 224, 0.95) 0%,
-        rgba(247, 212, 126, 0.58) 32%,
-        rgba(197, 160, 89, 0.16) 66%,
-        transparent 100%
-      );
+      background: radial-gradient(circle,
+          rgba(255, 249, 224, 0.95) 0%,
+          rgba(247, 212, 126, 0.58) 32%,
+          rgba(197, 160, 89, 0.16) 66%,
+          transparent 100%);
       filter: blur(8px);
       animation: lightOrbPulse 2.4s ease-in-out infinite alternate;
     }
@@ -1917,12 +1920,10 @@
       top: -20px;
       left: 50%;
       transform-origin: top center;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 244, 200, 0.52) 0%,
-        rgba(197, 160, 89, 0.22) 48%,
-        transparent 100%
-      );
+      background: linear-gradient(180deg,
+          rgba(255, 244, 200, 0.52) 0%,
+          rgba(197, 160, 89, 0.22) 48%,
+          transparent 100%);
       filter: blur(6px);
       clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
     }
@@ -1949,8 +1950,15 @@
     }
 
     @keyframes lightOrbPulse {
-      0% { transform: translateX(-50%) scale(0.95); opacity: 0.85; }
-      100% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+      0% {
+        transform: translateX(-50%) scale(0.95);
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1.12);
+        opacity: 1;
+      }
     }
 
     /* Stationery Wish Composer Card */
@@ -1965,8 +1973,8 @@
       padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 28px);
       box-shadow: var(--shadow-paper);
       transition: transform 0.65s var(--ease-editorial),
-                  opacity 0.55s ease,
-                  var(--transition-theme);
+        opacity 0.55s ease,
+        var(--transition-theme);
     }
 
     .wish-composer::before {
@@ -2032,10 +2040,23 @@
     }
 
     @keyframes wishShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-6px);
+      }
+
+      50% {
+        transform: translateX(6px);
+      }
+
+      75% {
+        transform: translateX(-4px);
+      }
     }
 
     .wish-error-msg {
@@ -2105,24 +2126,53 @@
     }
 
     @keyframes charBounce {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-6px); }
+      0% {
+        transform: translateY(0px);
+      }
+
+      100% {
+        transform: translateY(-6px);
+      }
     }
 
     @keyframes charWave {
-      0% { transform: rotate(-10deg); }
-      100% { transform: rotate(24deg); }
+      0% {
+        transform: rotate(-10deg);
+      }
+
+      100% {
+        transform: rotate(24deg);
+      }
     }
 
     @keyframes charBlink {
-      0%, 44%, 52%, 100% { transform: scaleY(1); }
-      48% { transform: scaleY(0.15); }
+
+      0%,
+      44%,
+      52%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      48% {
+        transform: scaleY(0.15);
+      }
     }
 
     @keyframes charHeartFloat {
-      0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
-      35% { opacity: 1; }
-      100% { opacity: 0; transform: translate(12px, -22px) scale(1.1); }
+      0% {
+        opacity: 0;
+        transform: translate(0, 6px) scale(0.7);
+      }
+
+      35% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(12px, -22px) scale(1.1);
+      }
     }
 
     /* Packing & Swinging Flying Envelope */
@@ -2242,29 +2292,35 @@
         transform: translate(0px, 0px) rotate(-4deg) scale(1);
         filter: drop-shadow(0 12px 24px rgba(197, 160, 89, 0.3));
       }
+
       18% {
         opacity: 1;
         transform: translate(-42px, -62px) rotate(-15deg) scale(0.96);
       }
+
       36% {
         opacity: 1;
         transform: translate(46px, -128px) rotate(14deg) scale(0.88);
       }
+
       54% {
         opacity: 1;
         transform: translate(-34px, -195px) rotate(-12deg) scale(0.76);
         filter: drop-shadow(0 0 26px rgba(255, 224, 130, 0.72));
       }
+
       72% {
         opacity: 0.96;
         transform: translate(26px, -260px) rotate(10deg) scale(0.56);
         filter: drop-shadow(0 0 34px rgba(255, 236, 170, 0.95));
       }
+
       88% {
         opacity: 0.7;
         transform: translate(-6px, -315px) rotate(-4deg) scale(0.28);
         filter: brightness(1.45) drop-shadow(0 0 42px rgba(255, 245, 200, 1));
       }
+
       100% {
         opacity: 0;
         transform: translate(0px, -355px) rotate(0deg) scale(0.06);
@@ -2708,10 +2764,10 @@
 
         <!-- CUSTOMIZE: Edit your closing birthday wish below -->
         <p class="closing-wish reveal reveal-delay-1">
-          “As tumne mujhe pyaar ka sahi definition bataya h toh main promise karta hu ki tumhari sari tank-list jo bhi
-          rahega usko pura kardunga--lekin i need u to answer the below question my babe <span
-            class="editable-placeholder">Jaana! I need u make only One Wish for 2027:</span>. Every day with you
-          is my favorite gift.”
+          “As tumne mujhe pyaar ka sahi definition bataya h toh main promise karta hu ki tumhari sari tank-list me jo
+          bhi
+          rahega usko pura kardunga lekin i need u to answer the below question-- <span
+            class="editable-placeholder">Jaana! I need u make only One Wish for 2027:</span>”
         </p>
 
         <!-- Interactive 2027 Wish Box + Light Rays + Character + Flying Envelope -->
@@ -2727,12 +2783,17 @@
             <!-- Animated hand-drawn character (or drops in CHARACTER_GIF_URL if configured) -->
             <svg class="wish-character-svg" viewBox="0 0 110 120">
               <!-- Floating hearts -->
-              <path class="char-heart-1" d="M84 36 C84 33, 89 33, 89 36 C89 39, 84 42, 84 42 C84 42, 79 39, 79 36 C79 33, 84 33, 84 36 Z" fill="#B86B77" />
-              <path class="char-heart-2" d="M94 24 C94 22, 98 22, 98 24 C98 26, 94 28, 94 28 C94 28, 90 26, 90 24 C90 22, 94 22, 94 24 Z" fill="#C5A059" />
+              <path class="char-heart-1"
+                d="M84 36 C84 33, 89 33, 89 36 C89 39, 84 42, 84 42 C84 42, 79 39, 79 36 C79 33, 84 33, 84 36 Z"
+                fill="#B86B77" />
+              <path class="char-heart-2"
+                d="M94 24 C94 22, 98 22, 98 24 C98 26, 94 28, 94 28 C94 28, 90 26, 90 24 C90 22, 94 22, 94 24 Z"
+                fill="#C5A059" />
               <!-- Shadow -->
               <ellipse cx="50" cy="112" rx="22" ry="4" fill="rgba(74, 28, 36, 0.16)" />
               <!-- Body / cozy coat -->
-              <path d="M32 108 C32 82, 36 68, 50 68 C64 68, 68 82, 68 108 Z" fill="#4A1C24" stroke="#C5A059" stroke-width="1.2" />
+              <path d="M32 108 C32 82, 36 68, 50 68 C64 68, 68 82, 68 108 Z" fill="#4A1C24" stroke="#C5A059"
+                stroke-width="1.2" />
               <!-- Scarf -->
               <path d="M38 68 Q50 74 62 68 L60 76 Q50 80 40 76 Z" fill="#B86B77" />
               <!-- Left arm -->
@@ -2756,7 +2817,8 @@
               <!-- Rosy cheeks & smile -->
               <ellipse cx="39.5" cy="50.5" rx="3" ry="1.6" fill="#D98E99" opacity="0.65" />
               <ellipse cx="60.5" cy="50.5" rx="3" ry="1.6" fill="#D98E99" opacity="0.65" />
-              <path d="M46.5 52 Q50 56 53.5 52" fill="none" stroke="#4A1C24" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M46.5 52 Q50 56 53.5 52" fill="none" stroke="#4A1C24" stroke-width="1.4"
+                stroke-linecap="round" />
             </svg>
           </div>
 
@@ -2775,12 +2837,8 @@
             <label for="wish-input" class="wish-composer-label">
               Write Your 2027 Wish
             </label>
-            <textarea
-              id="wish-input"
-              class="wish-textarea"
-              placeholder="Write your one wish for 2027 here, my jaana…"
-              maxlength="600"
-            ></textarea>
+            <textarea id="wish-input" class="wish-textarea" placeholder="Write your one wish for 2027 here, my jaana…"
+              maxlength="600"></textarea>
             <div class="wish-error-msg" id="wish-error-msg" aria-live="polite"></div>
             <div class="wish-actions">
               <button type="button" class="btn-gold-outline" id="make-wish-btn">
@@ -2808,6 +2866,10 @@
             </button>
           </div>
         </div>
+
+        <p class="closing-wish closing-wish--after reveal reveal-delay-2">
+          “Every day with you is my favorite gift.”
+        </p>
 
         <!-- CUSTOMIZE: Replace [Your Name] with your name -->
         <div class="closing-signature reveal reveal-delay-2">
@@ -3230,7 +3292,6 @@
             <article class="keepsake-card" aria-label="Note ${num} of ${totalStr}: ${note.title}">
               <div class="keepsake-top">
                 <span class="keepsake-index">Note No. ${num} / ${totalStr}</span>
-                <span class="keepsake-label">Archival Keepsake</span>
               </div>
 
               <div class="keepsake-middle">
@@ -3759,7 +3820,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ wish_2027: wishText, from: "Supi" })
-        }).catch(() => {});
+        }).catch(() => { });
       }
 
       function showSentState(wishText) {
@@ -3769,7 +3830,7 @@
         sentCard.hidden = false;
         try {
           localStorage.setItem("supi_2027_wish", wishText);
-        } catch (_) {}
+        } catch (_) { }
       }
 
       makeWishBtn.addEventListener("click", () => {
